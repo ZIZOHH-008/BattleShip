@@ -1,7 +1,5 @@
 ## Next
-1. Reconocer models
-2. Realizar esquema
-3. Empezar con interfaces basicas
+1. 
 
 
 
@@ -100,6 +98,21 @@ hundido).
 - Javadoc
 
 
+<br>
+<br>
+
+
+## Desiciones
+- "Factory method" para ShipFactory
+  - Por qué no Abstract Factory ni Builder: Abstract Factory sirve para familias de objetos 
+  (aquí solo hay una familia). Builder es para objetos con muchos parámetros opcionales
+  
+- "Facade" para Game
+  - Decorator o Adapter se sentirían forzados, porque no hay una interfaz incompatible que adaptar 
+  - ni comportamiento que envolver.
+  
+- "Strategy" para la IA de ShootStrategy y RandomShot
+- A futuro, Memento, Observer, Iterator
 
 
 
