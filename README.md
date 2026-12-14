@@ -1,7 +1,8 @@
 ## Next
-1. 
+1. Welcome and Game fxml
 
-
+- Caché con persistencia. Serialización, tener en cuenta atributos
+- Archivos serializables pueden no tener extension
 
 <br>
 <br>
