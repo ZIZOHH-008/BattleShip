@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import org.example.navalbattle.Models.AlertBox;
 import org.example.navalbattle.Models.IAlertBox;
+import org.example.navalbattle.Models.Player;
 import org.example.navalbattle.Views.PositionView;
 
 import java.io.IOException;
@@ -26,7 +27,11 @@ public class WelcomeController {
     @FXML
     void newGame(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
-        source.getScene().setRoot(new PositionView().load());
+
+        String nickname = nameCommanderField.getText();
+        Player player = new Player(nickname);
+
+        source.getScene().setRoot(new PositionView(player).load());
     }
 
 

@@ -7,6 +7,7 @@ import org.example.navalbattle.Controllers.PositionController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
+import org.example.navalbattle.Models.Player;
 
 import java.io.IOException;
 
@@ -14,6 +15,12 @@ import java.io.IOException;
 
 public class PositionView {
     private GridPane positionGrid;
+    private Player player;
+
+
+    public PositionView(Player player) {
+        this.player = player;
+    }
 
 
 
@@ -26,7 +33,9 @@ public class PositionView {
         PositionController controller = loader.getController();
 
         positionGrid = (GridPane) loader.getNamespace().get("positionGrid");
+
         controller.setPositionView(this);
+        controller.setPlayer(player);
         BoardView.createBoard(positionGrid);
 
         return root;

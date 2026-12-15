@@ -4,8 +4,9 @@ import java.io.Serializable;
 
 
 
+
 public class ShipComponent implements Serializable {
-    private static final long serialUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     private int row;
     private int column;
@@ -13,37 +14,45 @@ public class ShipComponent implements Serializable {
     private Ship ship;
 
 
-    public ShipComponent(Ship ship, int row, int column) {}
+
+
+    public ShipComponent(Ship ship, int row, int column) {
+        this.ship = ship;
+        this.row = row;
+        this.column = column;
+        this.hit = false;
+    }
+
+
+
+
+    // ========== About position ==========
+    public int getRow() {
+        return row;
+    }
+
+    public int getColumn() {
+        return column;
+    }
+
+    public Ship getShip() {
+        return ship;
+    }
+
 
 
 
     // ========== About state ==========
     public void markAsHit() {
-
+        hit = true;
     }
+
     public boolean isHit() {
-        return false;
+        return hit;
     }
 
-
-
-    // ========== About component info ==========
-    public int getRow() {
-        return 0;
-    }
-
-
-    public int getColumn() {
-        return 0;
-    }
-
-
-    public Ship getShip() {
-        return null;
-    }
 
 
     public void setPosition(int row, int column) {
-
     }
 }

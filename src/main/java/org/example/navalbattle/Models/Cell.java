@@ -43,10 +43,12 @@ public class Cell implements Serializable {
     }
 
 
-
     public boolean isShot() {
         return state.isShot();
     }
+
+
+
 
     // ========== About ship ==========
     public void attachShipComponent(ShipComponent shipComponent) {
@@ -62,9 +64,13 @@ public class Cell implements Serializable {
     }
 
 
-
     public boolean hasShip() {
         return shipComponent != null;
+    }
+
+
+    public ShipComponent getShipComponent() {
+        return shipComponent;
     }
 
 
@@ -88,10 +94,5 @@ public class Cell implements Serializable {
 
     public void setState(CellState state) {
         this.state = state;
-    }
-
-
-    public ShipComponent getShipComponent() {
-        return shipComponent;
     }
 }

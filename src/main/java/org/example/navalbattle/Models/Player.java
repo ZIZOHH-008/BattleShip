@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 
 public class Player implements Serializable {
-    private static final long serialID = 1L;
+    private static final long serialVersionUID = 1L;
 
     private String nickname;
     private Board positionBoard;
@@ -13,54 +13,57 @@ public class Player implements Serializable {
 
 
 
-    public Player(String nickname) {}
+    public Player(String nickname) {
+        this.nickname = nickname;
+        this.positionBoard = new Board(10);
+        this.sunkShipsCount = 0;
+    }
 
 
 
 
     // ========== About fleet ==========
-    public void placeFleet(Board board) {
-
+    public boolean placeFleet() {
+        return positionBoard.getShips().size() == 10;
     }
 
 
+
+
+    // ========== About game state ==========
     public boolean hasLost() {
-        return false;
+        return sunkShipsCount == 10;
     }
 
 
-
-
-    // ========== About score ==========
     public void increaseSunkShipsCount() {
-
+        sunkShipsCount++;
     }
 
 
     public int getSunkShipsCount() {
-        return 0;
+        return sunkShipsCount;
     }
 
 
     public void setSunkShipsCount(int sunkShipsCount) {
-
+        this.sunkShipsCount = sunkShipsCount;
     }
 
 
 
 
-    // ========== About player info ==========
+    // ========== About player information ==========
     public String getNickname() {
-        return null;
+        return nickname;
     }
-
 
     public Board getPositionBoard() {
-        return null;
+        return positionBoard;
     }
-
 
     public void setPositionBoard(Board positionBoard) {
-
+        this.positionBoard = positionBoard;
     }
+
 }

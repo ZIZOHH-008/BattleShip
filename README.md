@@ -1,8 +1,33 @@
 ## Next
-1. Welcome and Game fxml
+- Representar visualmente los barcos.
+- Permitir seleccionar y ubicar barcos.
+- Permitir orientación horizontal y vertical.
+- Validar límites del tablero.
+- Evitar superposición de barcos.
+- Completar la distribución de la flota.
+- Bloquear modificaciones después de iniciar la partida.
+
+Entregable: el jugador puede preparar correctamente su flota.
+
+
+
+<br>
+
+
+
+## Desiciones
+- "Factory method" para ShipFactory
+  - Abstract Factory sirve para familias de objetos (aquí solo hay una familia). Builder es para objetos con muchos parámetros opcionales
+  
+- "Facade" para Game
+  - Decorator o Adapter se sentirían forzados, porque no hay una interfaz incompatible que adaptar  ni comportamiento que envolver.
+  
+- "Strategy" para la IA de ShootStrategy y RandomShot
+- A futuro, Memento, Observer, Iterator
 
 - Caché con persistencia. Serialización, tener en cuenta atributos
 - Archivos serializables pueden no tener extension
+
 
 <br>
 <br>
@@ -101,19 +126,6 @@ hundido).
 
 <br>
 <br>
-
-
-## Desiciones
-- "Factory method" para ShipFactory
-  - Por qué no Abstract Factory ni Builder: Abstract Factory sirve para familias de objetos 
-  (aquí solo hay una familia). Builder es para objetos con muchos parámetros opcionales
-  
-- "Facade" para Game
-  - Decorator o Adapter se sentirían forzados, porque no hay una interfaz incompatible que adaptar 
-  - ni comportamiento que envolver.
-  
-- "Strategy" para la IA de ShootStrategy y RandomShot
-- A futuro, Memento, Observer, Iterator
 
 
 
