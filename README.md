@@ -1,13 +1,6 @@
 ## Next
-- Representar visualmente los barcos.
-- Permitir seleccionar y ubicar barcos.
 - Permitir orientación horizontal y vertical.
-- Validar límites del tablero.
-- Evitar superposición de barcos.
-- Completar la distribución de la flota.
 - Bloquear modificaciones después de iniciar la partida.
-
-Entregable: el jugador puede preparar correctamente su flota.
 
 
 

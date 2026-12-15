@@ -44,8 +44,8 @@ public class ShipShape extends Group {
         body.setFill(SHIP_COLOR);
         body.setStroke(BORDER_COLOR);
         body.setStrokeWidth(2);
-        body.setArcWidth(12);
-        body.setArcHeight(12);
+        body.setArcWidth(25);
+        body.setArcHeight(25);
 
         getChildren().add(body);
 
