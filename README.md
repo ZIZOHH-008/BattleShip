@@ -1,8 +1,15 @@
 ## Next
-- Permitir orientación horizontal y vertical.
-- Bloquear modificaciones después de iniciar la partida.
+- El errror al tratar de arrastrar el barco en la grid
 
-
+- Guardar el estado de view para pasarlo a GameView
+- Mostrar el tablero principal del oponente.
+- Permitir seleccionar una celda para disparar.
+- Conectar los disparos con Game.
+- Mostrar agua, tocado y hundido.
+- Implementar el cambio de turno.
+- Implementar los disparos de la máquina.
+- Implementar la colocación aleatoria de barcos de la máquina.
+- Comprobar las condiciones de victoria y derrota.
 
 <br>
 

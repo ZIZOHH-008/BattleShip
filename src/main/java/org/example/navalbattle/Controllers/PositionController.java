@@ -3,6 +3,7 @@ package org.example.navalbattle.Controllers;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.input.*;
 import javafx.scene.layout.Pane;
 import org.example.navalbattle.Models.*;
@@ -24,6 +25,9 @@ import javafx.scene.shape.Rectangle;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+
 
 
 
@@ -65,35 +69,16 @@ public class PositionController {
     private Ship draggedShip;
     private ShipShape draggedShipShape;
     private Pane dragLayer;
+    private Scene dragScene;
 
     private EventHandler<MouseEvent> dragHandler;
     private EventHandler<MouseEvent> releaseHandler;
 
+    private EventHandler<KeyEvent> rotateHandler;
+    private double lastSceneX;
+    private double lastSceneY;
 
 
-    // =========== Show View ==========
-    @FXML
-    public void setPositionView(PositionView positionView) {
-        this.positionView = positionView;
-    }
-
-
-    public void showGameView(ActionEvent event) throws IOException {
-        Node source = (Node) event.getSource();
-        source.getScene().setRoot(new GameView().load());
-    }
-
-
-    @FXML
-    public void instructions() {
-        alertBox.showInstructions();
-    }
-
-
-    @FXML
-    void exitGame(ActionEvent event) throws IOException {
-        new NavigatorController().exitToWelcome(event);
-    }
 
 
 
@@ -102,9 +87,8 @@ public class PositionController {
         continueBattleButton.setDisable(true);
         positionGrid.setFocusTraversable(true);
         positionGrid.setOnKeyPressed(event -> handleKeyPressed(event));
-        continueBattleButton.setOnAction(event -> continueBattle());
+        continueBattleButton.setOnAction(event -> continueBattle(event));
     }
-
 
     public void setPlayer(Player player) {
         System.out.println("SET PLAYER EXECUTED");
@@ -118,6 +102,8 @@ public class PositionController {
 
         positionGrid.requestFocus();
     }
+
+
 
 
 
@@ -158,6 +144,11 @@ public class PositionController {
 
 
     private void startShipDrag(Ship ship, MouseEvent event) {
+        if (ship == null || ship.isPlaced()) {
+            System.out.printf("We're going to fix this error later");
+            return;
+        }
+
         selectedShip = ship;
         draggedShip = ship;
 
@@ -178,6 +169,10 @@ public class PositionController {
             releaseEvent.consume();
         };
 
+
+        positionGrid.getScene().getRoot().setFocusTraversable(true);
+        positionGrid.getScene().getRoot().requestFocus();
+
         positionGrid.getScene().addEventHandler(
                 MouseEvent.MOUSE_DRAGGED,
                 dragHandler
@@ -189,6 +184,42 @@ public class PositionController {
         );
 
         updateDraggedShip(event);
+
+
+        positionGrid.getScene().getRoot().setFocusTraversable(true);
+        positionGrid.getScene().getRoot().requestFocus();
+
+        dragScene = positionGrid.getScene();
+
+        rotateHandler = keyEvent -> {
+            if (keyEvent.getCode() == KeyCode.R && draggedShip != null) {
+                draggedShip.rotate();
+
+                dragLayer.getChildren().remove(draggedShipShape);
+
+                draggedShipShape = new ShipShape(draggedShip, CELL_SIZE);
+                draggedShipShape.setMouseTransparent(true);
+
+                dragLayer.getChildren().add(draggedShipShape);
+
+                Point2D position = dragLayer.sceneToLocal(
+                        lastSceneX,
+                        lastSceneY
+                );
+
+                draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
+                draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+
+                keyEvent.consume();
+            }
+        };
+
+        dragLayer.setFocusTraversable(true);
+        dragLayer.requestFocus();
+
+        dragScene.addEventFilter(KeyEvent.KEY_PRESSED, rotateHandler);
+
+        positionGrid.getScene().getRoot().requestFocus();
     }
 
 
@@ -200,18 +231,15 @@ public class PositionController {
 
         draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
         draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+        lastSceneX = event.getSceneX();
+        lastSceneY = event.getSceneY();
     }
 
 
     private void finishShipDrag(MouseEvent event) {
-        positionGrid.getScene().removeEventHandler(
-                MouseEvent.MOUSE_DRAGGED,
-                dragHandler
-        );
-
-        positionGrid.getScene().removeEventHandler(
-                MouseEvent.MOUSE_RELEASED,
-                releaseHandler
+        dragScene.removeEventFilter(
+                KeyEvent.KEY_PRESSED,
+                rotateHandler
         );
 
         Point2D position = positionGrid.sceneToLocal(
@@ -244,9 +272,38 @@ public class PositionController {
             selectedShip = null;
         }
 
+
+        draggedShipShape = null;
         draggedShip = null;
     }
 
+
+
+
+
+    // ========== About orientation ==========
+    private void handleKeyPressed(KeyEvent event) {
+        if (event.getCode() == KeyCode.R) {
+            rotateSelectedShip();
+            event.consume();
+        }
+    }
+
+    private void rotateSelectedShip() {
+        if (selectedShip == null || selectedShip.isPlaced()) {
+            return;
+        }
+
+        int row = previewRow;
+        int column = previewColumn;
+
+        removeShipPreview();
+        selectedShip.rotate();
+
+        if (row >= 0 && column >= 0) {
+            showShipPreview(row, column);
+        }
+    }
 
 
 
@@ -272,47 +329,11 @@ public class PositionController {
     }
 
 
-
     private void showAvailableShips() {
         showShipType(aircraftCarrierPane, "aircraft");
         showShipType(submarinePane, "submarine");
         showShipType(destroyerPane, "destroyer");
         showShipType(frigatePane, "frigate");
-    }
-
-
-
-    private StackPane getShipPane(Ship ship) {
-        String shipName = ship.getName().toLowerCase();
-
-        if (shipName.contains("aircraft")) {
-            return aircraftCarrierPane;
-        }
-
-        if (shipName.contains("submarine")) {
-            return submarinePane;
-        }
-
-        if (shipName.contains("destroyer")) {
-            return destroyerPane;
-        }
-
-        return frigatePane;
-    }
-
-
-
-    private void selectShip(Ship ship) {
-        removeShipPreview();
-        previewRow = -1;
-        previewColumn = -1;
-        selectedShip = ship;
-
-        positionsArea.appendText(
-                "Selected: " + ship.getName() + "\n"
-        );
-
-        positionGrid.requestFocus();
     }
 
 
@@ -350,39 +371,34 @@ public class PositionController {
 
 
 
+    private void drawShip(Ship ship) {
+        ShipShape shipShape = new ShipShape(ship, CELL_SIZE);
 
+        shipShape.setMouseTransparent(true);
 
-    // ========== About orientation ==========
-    private void handleKeyPressed(KeyEvent event) {
-        if (event.getCode() == KeyCode.R) {
-            rotateSelectedShip();
-            event.consume();
+        int columnSpan = 1;
+        int rowSpan = 1;
+
+        if (ship.getOrientation() == Orientation.HORIZONTAL) {
+            columnSpan = ship.getSize();
+        } else {
+            rowSpan = ship.getSize();
         }
+
+        positionGrid.add(
+                shipShape,
+                ship.getStartColumn(),
+                ship.getStartRow(),
+                columnSpan,
+                rowSpan
+        );
     }
-
-    private void rotateSelectedShip() {
-        if (selectedShip == null || selectedShip.isPlaced()) {
-            return;
-        }
-
-        int row = previewRow;
-        int column = previewColumn;
-
-        removeShipPreview();
-        selectedShip.rotate();
-
-        if (row >= 0 && column >= 0) {
-            showShipPreview(row, column);
-        }
-    }
-
 
 
 
 
 
     // ========== About board ==========
-
     private void drawBoard() {
         positionGrid.getChildren().clear();
 
@@ -490,6 +506,8 @@ public class PositionController {
         }
     }
 
+
+
     private void removeShipPreview() {
         if (previewShape != null) {
             positionGrid.getChildren().remove(previewShape);
@@ -544,36 +562,12 @@ public class PositionController {
 
 
 
-    private void drawShip(Ship ship) {
-            ShipShape shipShape = new ShipShape(ship, CELL_SIZE);
-
-            shipShape.setMouseTransparent(true);
-
-            int columnSpan = 1;
-            int rowSpan = 1;
-
-            if (ship.getOrientation() == Orientation.HORIZONTAL) {
-                columnSpan = ship.getSize();
-            } else {
-                rowSpan = ship.getSize();
-            }
-
-            positionGrid.add(
-                    shipShape,
-                    ship.getStartColumn(),
-                    ship.getStartRow(),
-                    columnSpan,
-                    rowSpan
-            );
-        }
-
-
 
 
 
 
     // ========== About game continuation ==========
-    private void continueBattle() {
+    private void continueBattle(ActionEvent event) {
         if (!player.placeFleet()) {
             positionsArea.appendText("Place all ships first.\n");
             return;
@@ -584,5 +578,46 @@ public class PositionController {
         continueBattleButton.setDisable(true);
 
         positionsArea.appendText("Fleet ready.\n");
+
+        try {
+            showGameView(event);
+        } catch (IOException exception) {
+            positionsArea.appendText("Could not load the game view.\n");
+            exception.printStackTrace();
+        }
     }
+
+
+
+
+
+
+    // =========== Show View ==========
+    @FXML
+    public void setPositionView(PositionView positionView) {
+        this.positionView = positionView;
+    }
+
+
+
+    public void showGameView(ActionEvent event) throws IOException {
+        Node source = (Node) event.getSource();
+        source.getScene().setRoot(new GameView().load());
+    }
+
+
+
+    @FXML
+    void exitGame(ActionEvent event) throws IOException {
+        new NavigatorController().exitToWelcome(event);
+    }
+
+
+
+    // idk
+    @FXML
+    public void instructions() {
+        alertBox.showInstructions();
+    }
+
 }
