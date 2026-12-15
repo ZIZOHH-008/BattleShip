@@ -19,6 +19,7 @@ public class NavalBattleApp extends Application {
 
         stage.setTitle("Naval Battle");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 }

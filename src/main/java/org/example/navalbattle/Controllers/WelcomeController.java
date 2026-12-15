@@ -23,22 +23,12 @@ public class WelcomeController {
     IAlertBox alertBox = new AlertBox();
 
 
-
-    public void showPositionView(ActionEvent event) throws IOException {
+    @FXML
+    void newGame(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
         source.getScene().setRoot(new PositionView().load());
     }
 
-
-
-    @FXML
-    void initialize() {}
-
-
-    @FXML
-    void newGame(){
-
-    }
 
 
     @FXML
@@ -51,6 +41,4 @@ public class WelcomeController {
     public void instructions() {
         alertBox.showInstructions();
     }
-
-
 }
