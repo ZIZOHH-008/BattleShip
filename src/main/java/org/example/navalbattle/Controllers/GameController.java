@@ -32,6 +32,8 @@ public class GameController {
 
     IAlertBox alertBox = new AlertBox();
     private Player player;
+    private Game game;
+
     private Board positionBoard;
 
     private static final String SHIP_COLOR = "#334155";
@@ -48,10 +50,67 @@ public class GameController {
     }
 
 
+    public void setGame(Game game) {
+        this.game = game;
+        this.player = game.getPlayer();
+        this.positionBoard = player.getPositionBoard();
 
-    public void showFinalView(ActionEvent event) throws IOException {
-        Node source = (Node) event.getSource();
-        source.getScene().setRoot(new FinalView().load());
+        drawPlayerFleet();
+        configureMainBoardClicks();
+    }
+
+
+    private void configureMainBoardClicks() {
+        for (Node node : mainGrid.getChildren()) {
+            StackPane cell = (StackPane) node;
+
+            Integer row = GridPane.getRowIndex(cell);
+            Integer column = GridPane.getColumnIndex(cell);
+
+            if (row == null) {
+                row = 0;
+            }
+
+            if (column == null) {
+                column = 0;
+            }
+
+            int cellRow = row;
+            int cellColumn = column;
+
+            cell.setOnMouseClicked(event -> handleShot(cell, cellRow, cellColumn));
+        }
+    }
+
+
+    private void handleShot(StackPane cell, int row, int column) {
+        try {
+            ShotResult result = game.shoot(row, column);
+
+            showShotResult(cell, result);
+
+        } catch (InvalidShot exception) {
+            actionsField.appendText(exception.getMessage() + "\n");
+        }
+    }
+
+
+    private void showShotResult(StackPane cell, ShotResult result) {
+        Label marker = new Label();
+
+        if (result == ShotResult.WATER) {
+            marker.setText("X");
+            cell.setStyle("-fx-background-color: #93c5fd;");
+        } else if (result == ShotResult.HIT) {
+            marker.setText("/");
+            cell.setStyle("-fx-background-color: #fbbf24;");
+        } else if (result == ShotResult.SUNK) {
+            marker.setText("S");
+            cell.setStyle("-fx-background-color: #ef4444;");
+        }
+
+        cell.getChildren().clear();
+        cell.getChildren().add(marker);
     }
 
 
@@ -142,5 +201,10 @@ public class GameController {
     @FXML
     void exitGame(ActionEvent event) throws IOException {
         new NavigatorController().exitToWelcome(event);
+    }
+
+    public void showFinalView(ActionEvent event) throws IOException {
+        Node source = (Node) event.getSource();
+        source.getScene().setRoot(new FinalView().load());
     }
 }

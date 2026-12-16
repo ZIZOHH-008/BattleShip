@@ -575,10 +575,13 @@ public class PositionController {
     public void showGameView(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
 
+        Machine machine = new Machine();
+        Game game = new Game(player, machine);
+
         GameView gameView = new GameView();
         Parent root = gameView.load();
 
-        gameView.setPlayer(player);
+        gameView.setGame(game);
 
         source.getScene().setRoot(root);
     }

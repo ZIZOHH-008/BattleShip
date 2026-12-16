@@ -21,9 +21,47 @@ public class Game implements Serializable {
 
 
     public Game(Player player, Machine machine) {
+        if (player == null || machine == null) {
+            throw new IllegalArgumentException("Players cannot be null.");
+        }
 
+        this.player = player;
+        this.machine = machine;
+        this.machineBoard = machine.getPositionBoard();
+
+        this.turnQueue = new TurnQueue();
+        this.moveStack = new MoveStack();
+
+        this.started = true;
+        this.finished = false;
+        this.winner = null;
     }
 
+
+    public ShotResult shoot(int row, int column) throws InvalidShot {
+        if (finished) {
+            throw new InvalidShot("The game has already finished.");
+        }
+
+        Cell cell = machineBoard.getCell(row, column);
+
+        if (cell == null || cell.isShot()) {
+            throw new InvalidShot("This cell has already been shot.");
+        }
+
+        ShotResult result = cell.receiveShot();
+
+        if (result == ShotResult.SUNK) {
+            machine.incrementSunkShipsCount();
+        }
+
+        if (machine.getSunkShipsCount() == 10) {
+            finished = true;
+            winner = player;
+        }
+
+        return result;
+    }
 
 
 
@@ -34,7 +72,7 @@ public class Game implements Serializable {
 
 
     public ShotResult playerShoot(int row, int column) throws InvalidShot {
-        return null;
+        return shoot(row, column);
     }
 
 
@@ -57,45 +95,37 @@ public class Game implements Serializable {
 
 
     // ========== About game info ==========
-    public boolean isStarted() {
-        return false;
+    public Player getPlayer() {
+        return player;
     }
 
+    public Machine getMachine() {
+        return machine;
+    }
+
+    public Board getMachineBoard() {
+        return machineBoard;
+    }
+
+    public boolean isStarted() {
+        return started;
+    }
 
     public boolean isFinished() {
-        return false;
+        return finished;
     }
 
+    public Player getWinner() {
+        return winner;
+    }
 
     public boolean isPlayerTurn() {
         return false;
     }
 
-
-    public Player getWinner() {
-        return null;
-    }
-
-
-    public Player getPlayer() {
-        return null;
-    }
-
-
-    public Machine getMachine() {
-        return null;
-    }
-
-
-    public Board getMachineBoard()  {
-        return null;
-    }
-
-
     public TurnQueue getTurnQueue() {
         return null;
     }
-
 
     public MoveStack getMoveStack() {
         return null;

@@ -20,6 +20,12 @@ public class Player implements Serializable {
     }
 
 
+    public void incrementSunkShipsCount() {
+        sunkShipsCount++;
+    }
+
+
+
 
 
     // ========== About fleet ==========
