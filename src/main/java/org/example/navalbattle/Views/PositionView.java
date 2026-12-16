@@ -1,12 +1,10 @@
 package org.example.navalbattle.Views;
 
-import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import org.example.navalbattle.Controllers.NavigatorController;
 import org.example.navalbattle.Controllers.PositionController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
+import org.example.navalbattle.Models.Board;
 import org.example.navalbattle.Models.Player;
 
 import java.io.IOException;
@@ -16,6 +14,13 @@ import java.io.IOException;
 public class PositionView {
     private GridPane positionGrid;
     private Player player;
+    private Board board;
+
+
+    public void setPlayer(Player player) {
+        this.player = player;
+        this.board = player.getPositionBoard();
+    }
 
 
     public PositionView(Player player) {

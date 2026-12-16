@@ -3,6 +3,7 @@ package org.example.navalbattle.Controllers;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.*;
 import javafx.scene.layout.Pane;
@@ -109,50 +110,20 @@ public class PositionController {
 
 
     // =========== Drag ==============0
-    private void showShipType(StackPane pane, String shipName) {
-        pane.getChildren().clear();
-
-        Ship availableShip = null;
-
-        for (int i = 0; i < fleet.size(); i++) {
-            Ship ship = fleet.get(i);
-
-            if (ship.getName().toLowerCase().contains(shipName)) {
-                availableShip = ship;
-                break;
-            }
-        }
-
-        if (availableShip == null) {
-            pane.setDisable(true);
-            return;
-        }
-
-        pane.setDisable(false);
-
-        ShipShape shipShape = new ShipShape(availableShip, 30);
-        shipShape.setMouseTransparent(true);
-        pane.getChildren().add(shipShape);
-
-        Ship selectedAvailableShip = availableShip;
-
-        pane.setOnMousePressed(event -> {
-            startShipDrag(selectedAvailableShip, event);
-            event.consume();
-        });
-    }
-
-
     private void startShipDrag(Ship ship, MouseEvent event) {
         if (ship == null || ship.isPlaced()) {
-            System.out.printf("We're going to fix this error later");
             return;
+        }
+
+        if (draggedShip != null) {
+            cleanupShipDrag();
         }
 
         selectedShip = ship;
         draggedShip = ship;
 
-        dragLayer = (Pane) positionGrid.getScene().getRoot();
+        dragScene = positionGrid.getScene();
+        dragLayer = (Pane) dragScene.getRoot();
 
         draggedShipShape = new ShipShape(ship, CELL_SIZE);
         draggedShipShape.setMouseTransparent(true);
@@ -169,28 +140,6 @@ public class PositionController {
             releaseEvent.consume();
         };
 
-
-        positionGrid.getScene().getRoot().setFocusTraversable(true);
-        positionGrid.getScene().getRoot().requestFocus();
-
-        positionGrid.getScene().addEventHandler(
-                MouseEvent.MOUSE_DRAGGED,
-                dragHandler
-        );
-
-        positionGrid.getScene().addEventHandler(
-                MouseEvent.MOUSE_RELEASED,
-                releaseHandler
-        );
-
-        updateDraggedShip(event);
-
-
-        positionGrid.getScene().getRoot().setFocusTraversable(true);
-        positionGrid.getScene().getRoot().requestFocus();
-
-        dragScene = positionGrid.getScene();
-
         rotateHandler = keyEvent -> {
             if (keyEvent.getCode() == KeyCode.R && draggedShip != null) {
                 draggedShip.rotate();
@@ -202,79 +151,116 @@ public class PositionController {
 
                 dragLayer.getChildren().add(draggedShipShape);
 
-                Point2D position = dragLayer.sceneToLocal(
-                        lastSceneX,
-                        lastSceneY
-                );
-
-                draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
-                draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+                updateDraggedShipPosition(lastSceneX, lastSceneY);
 
                 keyEvent.consume();
             }
         };
 
-        dragLayer.setFocusTraversable(true);
-        dragLayer.requestFocus();
-
-        dragScene.addEventFilter(KeyEvent.KEY_PRESSED, rotateHandler);
-
-        positionGrid.getScene().getRoot().requestFocus();
-    }
-
-
-    private void updateDraggedShip(MouseEvent event) {
-        Point2D position = dragLayer.sceneToLocal(
-                event.getSceneX(),
-                event.getSceneY()
+        dragScene.addEventHandler(
+                MouseEvent.MOUSE_DRAGGED,
+                dragHandler
         );
 
-        draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
-        draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
-        lastSceneX = event.getSceneX();
-        lastSceneY = event.getSceneY();
-    }
+        dragScene.addEventHandler(
+                MouseEvent.MOUSE_RELEASED,
+                releaseHandler
+        );
 
-
-    private void finishShipDrag(MouseEvent event) {
-        dragScene.removeEventFilter(
+        dragScene.addEventFilter(
                 KeyEvent.KEY_PRESSED,
                 rotateHandler
         );
 
-        Point2D position = positionGrid.sceneToLocal(
-                event.getSceneX(),
-                event.getSceneY()
-        );
+        updateDraggedShip(event);
 
-        double cellWidth = positionGrid.getWidth() / board.getSize();
-        double cellHeight = positionGrid.getHeight() / board.getSize();
+        event.consume();
+    }
 
-        int row = (int) (position.getY() / cellHeight);
-        int column = (int) (position.getX() / cellWidth);
 
-        boolean insideBoard =
-                position.getX() >= 0 &&
-                        position.getY() >= 0 &&
-                        row < board.getSize() &&
-                        column < board.getSize();
+    private void updateDraggedShip(MouseEvent event) {
+        lastSceneX = event.getSceneX();
+        lastSceneY = event.getSceneY();
 
-        if (insideBoard) {
-            placeSelectedShip(row, column);
+        updateDraggedShipPosition(lastSceneX, lastSceneY);
+    }
+
+
+    private void updateDraggedShipPosition(double sceneX, double sceneY) {
+        Point2D position = dragLayer.sceneToLocal(sceneX, sceneY);
+
+        draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
+        draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+    }
+
+
+    private void cleanupShipDrag() {
+        if (dragScene != null) {
+            if (dragHandler != null) {
+                dragScene.removeEventHandler(
+                        MouseEvent.MOUSE_DRAGGED,
+                        dragHandler
+                );
+            }
+
+            if (releaseHandler != null) {
+                dragScene.removeEventHandler(
+                        MouseEvent.MOUSE_RELEASED,
+                        releaseHandler
+                );
+            }
+
+            if (rotateHandler != null) {
+                dragScene.removeEventFilter(
+                        KeyEvent.KEY_PRESSED,
+                        rotateHandler
+                );
+            }
         }
 
-        if (draggedShipShape != null) {
+        if (dragLayer != null && draggedShipShape != null) {
             dragLayer.getChildren().remove(draggedShipShape);
-            draggedShipShape = null;
         }
 
-        if (insideBoard && selectedShip != null && !selectedShip.isPlaced()) {
-            selectedShip = null;
-        }
-
+        dragHandler = null;
+        releaseHandler = null;
+        rotateHandler = null;
 
         draggedShipShape = null;
         draggedShip = null;
+        selectedShip = null;
+
+        dragScene = null;
+        dragLayer = null;
+    }
+
+
+    private void finishShipDrag(MouseEvent event) {
+        try {
+            Point2D position = positionGrid.sceneToLocal(
+                    event.getSceneX(),
+                    event.getSceneY()
+            );
+
+            double cellWidth = positionGrid.getWidth() / board.getSize();
+            double cellHeight = positionGrid.getHeight() / board.getSize();
+
+            boolean insideBoard =
+                    position.getX() >= 0 &&
+                            position.getY() >= 0 &&
+                            position.getX() < positionGrid.getWidth() &&
+                            position.getY() < positionGrid.getHeight();
+
+            if (insideBoard && selectedShip != null) {
+                int row = (int) (position.getY() / cellHeight);
+                int column = (int) (position.getX() / cellWidth);
+
+                placeSelectedShip(row, column);
+            }
+
+        } finally {
+            cleanupShipDrag();
+        }
     }
 
 
@@ -334,6 +320,41 @@ public class PositionController {
         showShipType(submarinePane, "submarine");
         showShipType(destroyerPane, "destroyer");
         showShipType(frigatePane, "frigate");
+    }
+
+
+
+    private void showShipType(StackPane pane, String shipName) {
+        pane.getChildren().clear();
+
+        Ship availableShip = null;
+
+        for (int i = 0; i < fleet.size(); i++) {
+            Ship ship = fleet.get(i);
+
+            if (ship.getName().toLowerCase().contains(shipName)) {
+                availableShip = ship;
+                break;
+            }
+        }
+
+        if (availableShip == null) {
+            pane.setDisable(true);
+            return;
+        }
+
+        pane.setDisable(false);
+
+        ShipShape shipShape = new ShipShape(availableShip, 30);
+        shipShape.setMouseTransparent(true);
+        pane.getChildren().add(shipShape);
+
+        Ship selectedAvailableShip = availableShip;
+
+        pane.setOnMousePressed(event -> {
+            startShipDrag(selectedAvailableShip, event);
+            event.consume();
+        });
     }
 
 
@@ -418,55 +439,6 @@ public class PositionController {
 
                 cell.getChildren().add(background);
                 cell.setPickOnBounds(true);
-
-                int selectedRow = row;
-                int selectedColumn = column;
-
-                cell.setOnDragEntered(event -> {
-                    System.out.println(
-                            "DRAG ENTERED: " + selectedRow + ", " + selectedColumn
-                    );
-                });
-
-                cell.setOnDragOver(event -> {
-                    if (draggedShip != null &&
-                            "naval-ship".equals(event.getDragboard().getString())) {
-
-                        event.acceptTransferModes(TransferMode.MOVE);
-
-                        System.out.println(
-                                "DRAG OVER: " + selectedRow + ", " + selectedColumn
-                        );
-
-                        showShipPreview(selectedRow, selectedColumn);
-                    }
-
-                    event.consume();
-                });
-
-                cell.setOnDragDropped(event -> {
-                    System.out.println("DRAG DROPPED");
-
-                    boolean placed = false;
-
-                    if (draggedShip != null &&
-                            "naval-ship".equals(event.getDragboard().getString())) {
-
-                        selectedShip = draggedShip;
-
-                        placed = placeSelectedShip(
-                                selectedRow,
-                                selectedColumn
-                        );
-                    }
-
-                    System.out.println("PLACED: " + placed);
-
-                    event.setDropCompleted(placed);
-                    event.consume();
-                });
-
-                positionGrid.add(cell, column, row);
             }
         }
     }
@@ -602,7 +574,13 @@ public class PositionController {
 
     public void showGameView(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
-        source.getScene().setRoot(new GameView().load());
+
+        GameView gameView = new GameView();
+        Parent root = gameView.load();
+
+        gameView.setPlayer(player);
+
+        source.getScene().setRoot(root);
     }
 
 

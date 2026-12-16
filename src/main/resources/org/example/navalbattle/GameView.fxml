@@ -119,7 +119,7 @@
             </HBox>
             <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="470.0" prefWidth="1020.0">
                <children>
-                  <GridPane fx:id="mainGrid" prefHeight="470.0" prefWidth="470.0" style="-fx-border-color: black;">
+                  <GridPane fx:id="positionGrid" prefHeight="470.0" prefWidth="470.0" style="-fx-border-color: black;">
                      <rowConstraints>
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>
@@ -127,7 +127,7 @@
                         <Insets right="80.0" />
                      </HBox.margin>
                   </GridPane>
-                  <GridPane fx:id="positionGrid" prefHeight="470.0" prefWidth="470.0" style="-fx-border-color: black;">
+                  <GridPane fx:id="mainGrid" prefHeight="470.0" prefWidth="470.0" style="-fx-border-color: black;">
                      <rowConstraints>
                         <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                      </rowConstraints>

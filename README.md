@@ -1,7 +1,4 @@
 ## Next
-- El errror al tratar de arrastrar el barco en la grid
-
-- Guardar el estado de view para pasarlo a GameView
 - Mostrar el tablero principal del oponente.
 - Permitir seleccionar una celda para disparar.
 - Conectar los disparos con Game.
@@ -10,6 +7,7 @@
 - Implementar los disparos de la máquina.
 - Implementar la colocación aleatoria de barcos de la máquina.
 - Comprobar las condiciones de victoria y derrota.
+Meta: partida jugable de principio a fin.
 
 <br>
 
@@ -35,11 +33,11 @@
 
 
 ## H1 - Colocar barcos
-- El jugador puede seleccionar y arrastrar barcos en el tablero de posición.
-- los barcos pueden ser colocados horizontal o verticalmente.
-- El sistema debe validar que los barcos no se superpongan ni salgan del tablero.
+- ~~El jugador puede seleccionar y arrastrar barcos en el tablero de posición~~
+- ~~los barcos pueden ser colocados horizontal o verticalmente.~~
+- ~~El sistema debe validar que los barcos no se superpongan ni salgan del tablero.~~
 - Después de iniciado el juego los barcos no pueden ser movidos ni modificados.
-- Los barcos son visibles en la interfaz, y el tablero refleja con precisión la disposición de la flota del jugador.
+- ~~Los barcos son visibles en la interfaz, y el tablero refleja con precisión la disposición de la flota del jugador.~~
 
 
 
