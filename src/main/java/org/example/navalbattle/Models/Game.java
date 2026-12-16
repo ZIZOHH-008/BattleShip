@@ -30,6 +30,8 @@ public class Game implements Serializable {
         this.machineBoard = machine.getPositionBoard();
 
         this.turnQueue = new TurnQueue();
+        this.turnQueue.initialize(player, machine);
+
         this.moveStack = new MoveStack();
 
         this.started = true;
@@ -72,7 +74,17 @@ public class Game implements Serializable {
 
 
     public ShotResult playerShoot(int row, int column) throws InvalidShot {
-        return shoot(row, column);
+        if (turnQueue.getCurrentPlayer() != player) {
+            throw new InvalidShot("It is not your turn.");
+        }
+
+        ShotResult result = shoot(row, column);
+
+        if (!result.allowsAnotherShot()) {
+            turnQueue.nextTurn();
+        }
+
+        return result;
     }
 
 
@@ -97,6 +109,10 @@ public class Game implements Serializable {
     // ========== About game info ==========
     public Player getPlayer() {
         return player;
+    }
+
+    public Player getCurrentPlayer() {
+        return turnQueue.getCurrentPlayer();
     }
 
     public Machine getMachine() {

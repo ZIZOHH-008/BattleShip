@@ -57,6 +57,7 @@ public class GameController {
 
         drawPlayerFleet();
         configureMainBoardClicks();
+        updateTurnLabel();
     }
 
 
@@ -85,15 +86,15 @@ public class GameController {
 
     private void handleShot(StackPane cell, int row, int column) {
         try {
-            ShotResult result = game.shoot(row, column);
+            ShotResult result = game.playerShoot(row, column);
 
             showShotResult(cell, result);
+            updateTurnLabel();
 
         } catch (InvalidShot exception) {
             actionsField.appendText(exception.getMessage() + "\n");
         }
     }
-
 
     private void showShotResult(StackPane cell, ShotResult result) {
         Label marker = new Label();
@@ -190,6 +191,19 @@ public class GameController {
         return null;
     }
 
+
+    private void updateTurnLabel() {
+        if (game.isFinished()) {
+            turnLabel.setText("Game over");
+            return;
+        }
+
+        if (game.getCurrentPlayer() == player) {
+            turnLabel.setText("You");
+        } else {
+            turnLabel.setText("Bot");
+        }
+    }
 
 
     @FXML

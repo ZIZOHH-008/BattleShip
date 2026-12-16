@@ -42,7 +42,7 @@
                         <Insets top="20.0" />
                      </HBox.margin>
                   </Label>
-                  <Label fx:id="turnLabel" prefHeight="30.0" prefWidth="50.0" style="-fx-font-family: Trebuchet MS; -fx-font-weight: 900; -fx-text-fill: #D1D1D1; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0.3, 0, 6);" text="You">
+                  <Label fx:id="turnLabel" prefHeight="30.0" prefWidth="43.0" style="-fx-font-family: Trebuchet MS; -fx-font-weight: 900; -fx-text-fill: #D1D1D1; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0.3, 0, 6);" text="Bot">
                      <font>
                         <Font name="Noto Sans Manichaean Regular" size="20.0" />
                      </font>

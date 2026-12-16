@@ -576,6 +576,8 @@ public class PositionController {
         Node source = (Node) event.getSource();
 
         Machine machine = new Machine();
+        machine.placeRandomFleet();
+
         Game game = new Game(player, machine);
 
         GameView gameView = new GameView();

@@ -1,13 +1,10 @@
 ## Next
-- Mostrar el tablero principal del oponente.
-- Permitir seleccionar una celda para disparar.
-- Conectar los disparos con Game.
-- Mostrar agua, tocado y hundido.
-- Implementar el cambio de turno.
+- Dibujos de PositionController a PositionView
+- Dibujos de GameController a GameView
+- Organizar metodos: Game's, Position's, clases pequeñas 
+
 - Implementar los disparos de la máquina.
-- Implementar la colocación aleatoria de barcos de la máquina.
 - Comprobar las condiciones de victoria y derrota.
-Meta: partida jugable de principio a fin.
 
 <br>
 
