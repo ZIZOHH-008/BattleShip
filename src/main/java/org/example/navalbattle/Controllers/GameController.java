@@ -10,6 +10,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import org.example.navalbattle.Models.*;
 import org.example.navalbattle.Views.FinalView;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 
 import java.io.IOException;
 
@@ -28,6 +30,8 @@ public class GameController {
 
     @FXML private GridPane mainGrid;
     @FXML private GridPane positionGrid;
+    private PauseTransition machineTurnDelay;
+    private boolean gameResultShown;
 
 
     IAlertBox alertBox = new AlertBox();
@@ -54,6 +58,9 @@ public class GameController {
         this.game = game;
         this.player = game.getPlayer();
         this.positionBoard = player.getPositionBoard();
+        machineTurnDelay = new PauseTransition(Duration.seconds(0.7));
+
+        gameResultShown = false;
 
         drawPlayerFleet();
         configureMainBoardClicks();
@@ -91,6 +98,10 @@ public class GameController {
             showShotResult(cell, result);
             updateTurnLabel();
 
+            if (game.getCurrentPlayer() == game.getMachine()) {
+                playMachineTurn();
+            }
+
         } catch (InvalidShot exception) {
             actionsField.appendText(exception.getMessage() + "\n");
         }
@@ -126,7 +137,7 @@ public class GameController {
                 int row = component.getRow();
                 int column = component.getColumn();
 
-                StackPane cell = getCellPane(row, column);
+                StackPane cell = getCellPane(row, column, positionGrid);
 
                 if (cell != null) {
                     int componentIndex = ship.getComponents().indexOf(component);
@@ -170,8 +181,8 @@ public class GameController {
 
 
 
-    private StackPane getCellPane(int row, int column) {
-        for (Node node : positionGrid.getChildren()) {
+    private StackPane getCellPane(int row, int column, GridPane grid) {
+        for (Node node : grid.getChildren()) {
             Integer nodeRow = GridPane.getRowIndex(node);
             Integer nodeColumn = GridPane.getColumnIndex(node);
 
@@ -194,7 +205,18 @@ public class GameController {
 
     private void updateTurnLabel() {
         if (game.isFinished()) {
-            turnLabel.setText("Game over");
+            turnLabel.setText("End");
+
+            if (!gameResultShown) {
+                if (game.getWinner() == player) {
+                    actionsField.appendText("Winner: You\n");
+                } else {
+                    actionsField.appendText("Winner: Bot\n");
+                }
+
+                gameResultShown = true;
+            }
+
             return;
         }
 
@@ -204,6 +226,49 @@ public class GameController {
             turnLabel.setText("Bot");
         }
     }
+
+
+
+    private void playMachineTurn() {
+        if (game.isFinished()) {
+            updateTurnLabel();
+            return;
+        }
+
+        if (game.getCurrentPlayer() != game.getMachine()) {
+            updateTurnLabel();
+            return;
+        }
+
+        machineTurnDelay.setOnFinished(event -> executeMachineShot());
+        machineTurnDelay.play();
+    }
+
+
+    private void executeMachineShot() {
+        try {
+            ShotResult result = game.machineShoot();
+
+            Cell target = game.getMachine().getLastTarget();
+
+            StackPane cell = getCellPane(
+                    target.getRow(),
+                    target.getColumn(),
+                    positionGrid
+            );
+
+            showShotResult(cell, result);
+            updateTurnLabel();
+
+            if (!game.isFinished() && game.getCurrentPlayer() == game.getMachine()) {
+                playMachineTurn();
+            }
+
+        } catch (InvalidShot exception) {
+            actionsField.appendText(exception.getMessage() + "\n");
+        }
+    }
+
 
 
     @FXML
@@ -216,6 +281,7 @@ public class GameController {
     void exitGame(ActionEvent event) throws IOException {
         new NavigatorController().exitToWelcome(event);
     }
+
 
     public void showFinalView(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();

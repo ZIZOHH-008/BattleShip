@@ -1,9 +1,10 @@
 ## Next
 - Dibujos de PositionController a PositionView
 - Dibujos de GameController a GameView
-- Organizar metodos: Game's, Position's, clases pequeñas 
 
-- Implementar los disparos de la máquina.
+- Organizar metodos: Game's, Position's, clases pequeñas 
+- Que cuando haga un tocado, elija una a los lados
+
 - Comprobar las condiciones de victoria y derrota.
 
 <br>
@@ -39,32 +40,28 @@
 
 
 ## H2 - Disparos
-- El jugador puede seleccionar una celda en el tablero principal para disparar.
-- El sistema indica si el disparo es agua, tocado o hundido.
-- Los disparos se registran correctamente en el tablero principal con las marcas adecuadas
-(X para agua, indicador de tocado, y símbolo de hundido)
-- Los resultados de los disparos se muestran en el tablero en tiempo real.
-- El turno del jugador termina si el disparo es agua; si es tocado o hundido, puede seguir disparando.
+- ~~El jugador puede seleccionar una celda en el tablero principal para disparar.~~
+- ~~El sistema indica si el disparo es agua, tocado o hundido.~~
+- ~~Los disparos se registran correctamente en el tablero principal con las marcas adecuadas~~(X para agua, indicador de tocado, y símbolo de hundido)
+- ~~Los resultados de los disparos se muestran en el tablero en tiempo real.~~
+- ~~El turno del jugador termina si el disparo es agua; si es tocado o hundido, puede seguir disparando.~~
 
 
 
 ## H3 - Visualización del tablero de posición del oponente
-- Existe una opción o función que permita mostrar el tablero de posición del oponente
-  (con todos los barcos ubicados).
+- Existe una opción o función que permita mostrar el tablero de posición del oponente (con todos los barcos ubicados).
 - La visualización debe ser clara y mostrar la disposición de la flota del oponente.
 - Esta opción debe estar disponible únicamente para fines de verificación y no
-durante el juego normal (es decir, la opción está disponible solo antes de iniciar el
-juego).
+durante el juego normal (es decir, la opción está disponible solo antes de iniciar el juego).
 
 
 
 
 ## H4 - Implementación de la inteligencia artificial de la máquina
-- La máquina coloca sus barcos aleatoriamente siguiendo las reglas del juego.
-- La máquina selecciona casillas de disparo de manera aleatoria durante su turno.
-- Los disparos de la máquina se realizan y se registran de manera coherente con las
-    reglas del juego.
-- La máquina responde adecuadamente a los disparos del jugador humano, indicando agua, tocado o hundido.
+- ~~La máquina coloca sus barcos aleatoriamente siguiendo las reglas del juego.~~
+- ~~La máquina selecciona casillas de disparo de manera aleatoria durante su turno.~~
+- Los disparos de la máquina se realizan y se registran de manera coherente con las reglas del juego.
+- ~~La máquina responde adecuadamente a los disparos del jugador humano, indicando agua, tocado o hundido.~~
 
 
 

@@ -8,11 +8,42 @@ import java.util.Random;
 public class Machine extends Player {
     private static final long serialUID = 1L;
     private ArrayList<Cell> availableTargets;
+    private IShootStrategy shootStrategy;
+    private Cell lastTarget;
 
 
     public Machine() {
-        super("Bot"); //Hereditary
+        super("Bot");
+
+        availableTargets = new ArrayList<Cell>();
+        shootStrategy = new RandomShot();
     }
+
+
+    public void initializeTargets(Board targetBoard) {
+        availableTargets.clear();
+
+        for (int row = 0; row < targetBoard.getSize(); row++) {
+            for (int column = 0; column < targetBoard.getSize(); column++) {
+                availableTargets.add(targetBoard.getCell(row, column));
+            }
+        }
+    }
+
+
+    public ShotResult shoot() {
+        Cell target = shootStrategy.selectTarget(availableTargets);
+
+        if (target == null) {
+            throw new InvalidShot("No available targets.");
+        }
+
+        availableTargets.remove(target);
+        lastTarget = target;
+
+        return target.receiveShot();
+    }
+
 
 
     private Random random = new Random();
@@ -70,28 +101,8 @@ public class Machine extends Player {
     }
 
 
-
-    // ========== About ships ==========
-    public void placeShipsRandomly() {
-
+    public Cell getLastTarget() {
+        return lastTarget;
     }
-
-
-
-    // ========== About shots ==========
-    public Cell chooseTarget(Board enemyBoard) {
-        return null;
-    }
-
-
-    public void resetAvailableTargets(){
-
-    }
-
-
-    public void removeTarget(Cell cell) {
-
-    }
-
 
 }

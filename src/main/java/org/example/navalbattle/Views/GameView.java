@@ -16,6 +16,7 @@ public class GameView {
     private GridPane positionGrid;
     private GameController gameController;
 
+
     public Parent load() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/org/example/navalbattle/GameView.fxml")

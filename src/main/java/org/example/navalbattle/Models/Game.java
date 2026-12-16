@@ -28,9 +28,12 @@ public class Game implements Serializable {
         this.player = player;
         this.machine = machine;
         this.machineBoard = machine.getPositionBoard();
+        machine.placeRandomFleet();
 
         this.turnQueue = new TurnQueue();
         this.turnQueue.initialize(player, machine);
+
+        machine.initializeTargets(player.getPositionBoard());
 
         this.moveStack = new MoveStack();
 
@@ -68,11 +71,6 @@ public class Game implements Serializable {
 
 
     // ========== About game flow ==========
-    public void start() {
-
-    }
-
-
     public ShotResult playerShoot(int row, int column) throws InvalidShot {
         if (turnQueue.getCurrentPlayer() != player) {
             throw new InvalidShot("It is not your turn.");
@@ -88,18 +86,31 @@ public class Game implements Serializable {
     }
 
 
-    public ShotResult machineShoot() throws InvalidShot{
-        return null;
-    }
+    public ShotResult machineShoot() throws InvalidShot {
+        if (finished) {
+            throw new InvalidShot("The game has already finished.");
+        }
 
+        if (turnQueue.getCurrentPlayer() != machine) {
+            throw new InvalidShot("It is not the machine's turn.");
+        }
 
-    public void passTurn() {
+        ShotResult result = machine.shoot();
 
-    }
+        if (result == ShotResult.SUNK) {
+            player.incrementSunkShipsCount();
+        }
 
+        if (player.getSunkShipsCount() == 10) {
+            finished = true;
+            winner = machine;
+        }
 
-    public void checkGameOver() {
+        if (!result.allowsAnotherShot() && !finished) {
+            turnQueue.nextTurn();
+        }
 
+        return result;
     }
 
 
@@ -119,14 +130,6 @@ public class Game implements Serializable {
         return machine;
     }
 
-    public Board getMachineBoard() {
-        return machineBoard;
-    }
-
-    public boolean isStarted() {
-        return started;
-    }
-
     public boolean isFinished() {
         return finished;
     }
@@ -134,18 +137,4 @@ public class Game implements Serializable {
     public Player getWinner() {
         return winner;
     }
-
-    public boolean isPlayerTurn() {
-        return false;
-    }
-
-    public TurnQueue getTurnQueue() {
-        return null;
-    }
-
-    public MoveStack getMoveStack() {
-        return null;
-    }
-
-
 }
