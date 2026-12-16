@@ -183,6 +183,29 @@ public class PositionController {
         lastSceneY = event.getSceneY();
 
         updateDraggedShipPosition(lastSceneX, lastSceneY);
+
+        Point2D position = positionGrid.sceneToLocal(
+                lastSceneX,
+                lastSceneY
+        );
+
+        double cellWidth = positionGrid.getWidth() / board.getSize();
+        double cellHeight = positionGrid.getHeight() / board.getSize();
+
+        boolean insideBoard =
+                position.getX() >= 0 &&
+                        position.getY() >= 0 &&
+                        position.getX() < positionGrid.getWidth() &&
+                        position.getY() < positionGrid.getHeight();
+
+        if (insideBoard) {
+            int row = (int) (position.getY() / cellHeight);
+            int column = (int) (position.getX() / cellWidth);
+
+            showShipPreview(row, column);
+        } else {
+            removeShipPreview();
+        }
     }
 
 
