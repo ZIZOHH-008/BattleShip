@@ -1,6 +1,5 @@
 ## Next
-- Dibujos de PositionController a PositionView
-- Dibujos de GameController a GameView
+- Marcar de rojo todo el cuerpo del barco eliminado
 - Después de iniciado el juego los barcos no pueden ser movidos ni modificados.
 - Comprobar las condiciones de victoria y derrota y final view.
 

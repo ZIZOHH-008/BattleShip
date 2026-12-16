@@ -6,7 +6,7 @@ import java.util.Random;
 
 
 public class Machine extends Player {
-    private static final long serialUID = 1L;
+    private static final long serialVersionUID = 1L;
     private ArrayList<Cell> availableTargets;
     private IShootStrategy shootStrategy;
     private Cell lastTarget;

@@ -1,3 +1,4 @@
+
 package org.example.navalbattle.Models;
 
 import org.example.navalbattle.Utils.MoveStack;
@@ -5,22 +6,25 @@ import org.example.navalbattle.Utils.TurnQueue;
 
 import java.io.Serializable;
 
-
-
 public class Game implements Serializable {
-    private static final long serialUID = 1L;
+
+    private static final long serialVersionUID = 1L;
+    private static final int TOTAL_SHIPS = 10;
 
     private Player player;
     private Machine machine;
     private Board machineBoard;
     private TurnQueue turnQueue;
     private MoveStack moveStack;
+
     private boolean started;
     private boolean finished;
     private Player winner;
 
 
+
     public Game(Player player, Machine machine) {
+
         if (player == null || machine == null) {
             throw new IllegalArgumentException("Players cannot be null.");
         }
@@ -28,6 +32,7 @@ public class Game implements Serializable {
         this.player = player;
         this.machine = machine;
         this.machineBoard = machine.getPositionBoard();
+
         machine.placeRandomFleet();
 
         this.turnQueue = new TurnQueue();
@@ -46,10 +51,16 @@ public class Game implements Serializable {
 
 
 
+
     // ========== About game flow ==========
-    public ShotResult shoot(int row, int column) throws InvalidShot {
+    public ShotResult playerShoot(int row, int column) throws InvalidShot {
+
         if (finished) {
             throw new InvalidShot("The game has already finished.");
+        }
+
+        if (turnQueue.getCurrentPlayer() != player) {
+            throw new InvalidShot("It is not your turn.");
         }
 
         Cell cell = machineBoard.getCell(row, column);
@@ -64,23 +75,9 @@ public class Game implements Serializable {
             machine.incrementSunkShipsCount();
         }
 
-        if (machine.getSunkShipsCount() == 10) {
-            finished = true;
-            winner = player;
-        }
+        checkWinner(machine, player);
 
-        return result;
-    }
-
-
-    public ShotResult playerShoot(int row, int column) throws InvalidShot {
-        if (turnQueue.getCurrentPlayer() != player) {
-            throw new InvalidShot("It is not your turn.");
-        }
-
-        ShotResult result = shoot(row, column);
-
-        if (!result.allowsAnotherShot()) {
+        if (!finished && !result.allowsAnotherShot()) {
             turnQueue.nextTurn();
         }
 
@@ -88,7 +85,9 @@ public class Game implements Serializable {
     }
 
 
+
     public ShotResult machineShoot() throws InvalidShot {
+
         if (finished) {
             throw new InvalidShot("The game has already finished.");
         }
@@ -103,17 +102,25 @@ public class Game implements Serializable {
             player.incrementSunkShipsCount();
         }
 
-        if (player.getSunkShipsCount() == 10) {
-            finished = true;
-            winner = machine;
-        }
+        checkWinner(player, machine);
 
-        if (!result.allowsAnotherShot() && !finished) {
+        if (!finished && !result.allowsAnotherShot()) {
             turnQueue.nextTurn();
         }
 
         return result;
     }
+
+
+
+    private void checkWinner(Player target, Player shooter) {
+
+        if (target.getSunkShipsCount() == TOTAL_SHIPS) {
+            finished = true;
+            winner = shooter;
+        }
+    }
+
 
 
 
@@ -124,17 +131,21 @@ public class Game implements Serializable {
         return player;
     }
 
-    public Player getCurrentPlayer() {
-        return turnQueue.getCurrentPlayer();
-    }
 
     public Machine getMachine() {
         return machine;
     }
 
+
+    public Player getCurrentPlayer() {
+        return turnQueue.getCurrentPlayer();
+    }
+
+
     public boolean isFinished() {
         return finished;
     }
+
 
     public Player getWinner() {
         return winner;

@@ -3,6 +3,8 @@ package org.example.navalbattle.Views;
 import javafx.geometry.Pos;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.control.Label;
+import org.example.navalbattle.Models.ShotResult;
 
 
 
@@ -35,5 +37,38 @@ public class BoardView {
                 grid.add(cell, column, row);
             }
         }
+    }
+
+
+
+
+    public static void showShotResult(StackPane cell, ShotResult result, boolean isMainBoard) {
+        if (cell == null) {
+            return;
+        }
+
+        Label marker = new Label();
+
+        if (result == ShotResult.WATER) {
+            marker.setText("X");
+            cell.setStyle("-fx-background-color: #93c5fd;");
+
+        } else if (result == ShotResult.HIT) {
+            marker.setText("/");
+            cell.setStyle("-fx-background-color: #fbbf24;");
+
+        } else if (result == ShotResult.SUNK) {
+            marker.setText("S");
+            cell.setStyle("-fx-background-color: #ef4444;");
+        }
+
+        marker.setStyle(
+                "-fx-font-size: 16px;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: #000000;"
+        );
+
+        marker.setMouseTransparent(true);
+        cell.getChildren().add(marker);
     }
 }

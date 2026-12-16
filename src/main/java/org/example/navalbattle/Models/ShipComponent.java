@@ -50,9 +50,4 @@ public class ShipComponent implements Serializable {
     public boolean isHit() {
         return hit;
     }
-
-
-
-    public void setPosition(int row, int column) {
-    }
 }
