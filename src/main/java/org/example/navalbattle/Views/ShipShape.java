@@ -9,6 +9,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 
+
+
+
 public class ShipShape extends Group {
 
     private Ship ship;
@@ -17,12 +20,16 @@ public class ShipShape extends Group {
     private static final Color SHIP_COLOR = Color.DARKSLATEGRAY;
     private static final Color BORDER_COLOR = Color.BLACK;
 
+
+
     public ShipShape(Ship ship, double cellSize) {
         this.ship = ship;
         this.cellSize = cellSize;
 
         drawShip();
     }
+
+
 
     private void drawShip() {
         int shipSize = ship.getSize();
@@ -51,6 +58,8 @@ public class ShipShape extends Group {
 
         drawDivisions(shipSize, horizontal);
     }
+
+
 
     private void drawDivisions(int shipSize, boolean horizontal) {
         for (int i = 1; i < shipSize; i++) {

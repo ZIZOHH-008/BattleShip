@@ -20,12 +20,6 @@ public class Player implements Serializable {
     }
 
 
-    public void incrementSunkShipsCount() {
-        sunkShipsCount++;
-    }
-
-
-
 
 
     // ========== About fleet ==========
@@ -37,23 +31,12 @@ public class Player implements Serializable {
 
 
     // ========== About game state ==========
-    public boolean hasLost() {
-        return sunkShipsCount == 10;
-    }
-
-
-    public void increaseSunkShipsCount() {
-        sunkShipsCount++;
-    }
-
-
     public int getSunkShipsCount() {
         return sunkShipsCount;
     }
 
-
-    public void setSunkShipsCount(int sunkShipsCount) {
-        this.sunkShipsCount = sunkShipsCount;
+    public void incrementSunkShipsCount() {
+        sunkShipsCount++;
     }
 
 
@@ -66,10 +49,6 @@ public class Player implements Serializable {
 
     public Board getPositionBoard() {
         return positionBoard;
-    }
-
-    public void setPositionBoard(Board positionBoard) {
-        this.positionBoard = positionBoard;
     }
 
 }

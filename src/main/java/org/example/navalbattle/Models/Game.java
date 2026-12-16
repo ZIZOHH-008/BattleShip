@@ -43,6 +43,10 @@ public class Game implements Serializable {
     }
 
 
+
+
+
+    // ========== About game flow ==========
     public ShotResult shoot(int row, int column) throws InvalidShot {
         if (finished) {
             throw new InvalidShot("The game has already finished.");
@@ -69,8 +73,6 @@ public class Game implements Serializable {
     }
 
 
-
-    // ========== About game flow ==========
     public ShotResult playerShoot(int row, int column) throws InvalidShot {
         if (turnQueue.getCurrentPlayer() != player) {
             throw new InvalidShot("It is not your turn.");

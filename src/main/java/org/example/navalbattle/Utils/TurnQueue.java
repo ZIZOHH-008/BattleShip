@@ -13,6 +13,7 @@ import java.util.LinkedList;
 import java.util.Queue;
 
 
+
 public class TurnQueue implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -34,14 +35,7 @@ public class TurnQueue implements Serializable {
 
 
 
-
-
-    // ========== About operations ==========
-    public void addPlayer(Player player) {
-
-    }
-
-
+    // ========== Operations ==========
     public void nextTurn() {
         Player currentPlayer = turns.poll();
 
@@ -51,25 +45,8 @@ public class TurnQueue implements Serializable {
     }
 
 
-    public void clear() {
 
-    }
-
-
-
-
-    // ========== About queue info ==========
     public Player getCurrentPlayer() {
         return turns.peek();
-    }
-
-
-    public boolean isEmpty() {
-        return false;
-    }
-
-
-    public int size() {
-        return 0;
     }
 }

@@ -79,21 +79,6 @@ public class Ship implements Serializable {
     }
 
 
-    public int countHitComponents() {
-        int hitCount = 0;
-
-        for (int i = 0; i < components.size(); i++) {
-            ShipComponent component = components.get(i);
-            if (component.isHit()) {
-                hitCount = hitCount + 1;
-            }
-        }
-        return hitCount;
-    }
-
-
-
-
     // ========== About components ==========
     private void buildComponents() {
         components.clear();

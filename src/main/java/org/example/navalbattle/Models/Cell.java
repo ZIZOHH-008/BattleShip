@@ -23,6 +23,7 @@ public class Cell implements Serializable {
 
 
 
+
     // ========== About shots ==========
     public ShotResult receiveShot() {
         if (shipComponent == null) {
@@ -46,6 +47,7 @@ public class Cell implements Serializable {
     public boolean isShot() {
         return state.isShot();
     }
+
 
 
 
@@ -76,6 +78,7 @@ public class Cell implements Serializable {
 
 
 
+
     // ========== About cell info ==========
     public int getRow() {
         return row;
@@ -84,15 +87,5 @@ public class Cell implements Serializable {
 
     public int getColumn() {
         return column;
-    }
-
-
-    public CellState getState() {
-        return state;
-    }
-
-
-    public void setState(CellState state) {
-        this.state = state;
     }
 }

@@ -10,6 +10,8 @@ public class Machine extends Player {
     private ArrayList<Cell> availableTargets;
     private IShootStrategy shootStrategy;
     private Cell lastTarget;
+    private Random random = new Random();
+
 
 
     public Machine() {
@@ -20,33 +22,29 @@ public class Machine extends Player {
     }
 
 
-    public void initializeTargets(Board targetBoard) {
-        availableTargets.clear();
-
-        for (int row = 0; row < targetBoard.getSize(); row++) {
-            for (int column = 0; column < targetBoard.getSize(); column++) {
-                availableTargets.add(targetBoard.getCell(row, column));
-            }
-        }
-    }
 
 
-    public ShotResult shoot() {
-        Cell target = shootStrategy.selectTarget(availableTargets);
 
-        if (target == null) {
-            throw new InvalidShot("No available targets.");
+    // ======= About fleets ========
+    private ArrayList<Ship> createFleet() {
+        ArrayList<Ship> fleet = new ArrayList<Ship>();
+
+        fleet.add(new Ship("Aircraft Carrier", 4));
+
+        for (int i = 0; i < 2; i++) {
+            fleet.add(new Ship("Submarine", 3));
         }
 
-        availableTargets.remove(target);
-        lastTarget = target;
+        for (int i = 0; i < 3; i++) {
+            fleet.add(new Ship("Destroyer", 2));
+        }
 
-        return target.receiveShot();
+        for (int i = 0; i < 4; i++) {
+            fleet.add(new Ship("Frigate", 1));
+        }
+
+        return fleet;
     }
-
-
-
-    private Random random = new Random();
 
     public void placeRandomFleet() {
         ArrayList<Ship> fleet = createFleet();
@@ -80,29 +78,35 @@ public class Machine extends Player {
 
 
 
-    private ArrayList<Ship> createFleet() {
-        ArrayList<Ship> fleet = new ArrayList<Ship>();
 
-        fleet.add(new Ship("Aircraft Carrier", 4));
 
-        for (int i = 0; i < 2; i++) {
-            fleet.add(new Ship("Submarine", 3));
+    // ======= About fleets ========
+    public ShotResult shoot() {
+        Cell target = shootStrategy.selectTarget(availableTargets);
+
+        if (target == null) {
+            throw new InvalidShot("No available targets.");
         }
 
-        for (int i = 0; i < 3; i++) {
-            fleet.add(new Ship("Destroyer", 2));
-        }
+        availableTargets.remove(target);
+        lastTarget = target;
 
-        for (int i = 0; i < 4; i++) {
-            fleet.add(new Ship("Frigate", 1));
-        }
+        return target.receiveShot();
+    }
 
-        return fleet;
+
+    public void initializeTargets(Board targetBoard) {
+        availableTargets.clear();
+
+        for (int row = 0; row < targetBoard.getSize(); row++) {
+            for (int column = 0; column < targetBoard.getSize(); column++) {
+                availableTargets.add(targetBoard.getCell(row, column));
+            }
+        }
     }
 
 
     public Cell getLastTarget() {
         return lastTarget;
     }
-
 }
