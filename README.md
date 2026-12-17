@@ -1,7 +1,4 @@
 ## Next
-- Game, GameController, Gameview
-- PositionController y PositionView
-
 - Implementar la visualización del tablero del oponente para verificación previa.
 - Guardar el estado de la partida después de cada jugada.
 - Guardar nickname y barcos hundidos.

@@ -39,6 +39,7 @@ public class PositionController {
     @FXML private Label amountAircraftLabel;
     @FXML private Label amountDestroyerLabel;
     @FXML private Label amountSubmarineLabel;
+    @FXML private Button EnemyFleetButton;
 
     @FXML private TextArea positionsArea;
 

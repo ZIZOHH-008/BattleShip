@@ -70,7 +70,7 @@
                         </Lighting>
                      </effect>
                      <HBox.margin>
-                        <Insets right="345.0" />
+                        <Insets right="300.0" />
                      </HBox.margin>
                   </Label>
                </children>
@@ -81,7 +81,7 @@
                      <children>
                         <HBox prefHeight="146.0" prefWidth="197.0">
                            <children>
-                              <VBox alignment="CENTER" prefHeight="117.0" prefWidth="128.0">
+                              <VBox alignment="CENTER" prefHeight="139.0" prefWidth="140.0">
                                  <children>
                                     <Label prefHeight="27.0" prefWidth="120.0" style="-fx-font-family: &quot;Segoe UI&quot;; -fx-font-weight: bold; -fx-text-fill: #ffffff; -fx-background-color: rgba(15, 15, 15, 0.85); -fx-background-radius: 20; -fx-padding: 5px 15px; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0, 0, 3);" text="Aircraft carrier">
                                        <font>
@@ -191,10 +191,21 @@
             <Region prefHeight="65.0" prefWidth="1200.0" />
             <HBox alignment="CENTER_RIGHT" prefHeight="126.0" prefWidth="1200.0">
                <children>
+                  <Button fx:id="EnemyFleetButton" mnemonicParsing="false" onAction="#showGameView" prefHeight="39.0" prefWidth="203.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="View Enemy Fleet" textOverrun="LEADING_WORD_ELLIPSIS">
+                     <font>
+                        <Font name="Noto Sans Bold" size="18.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets right="330.0" />
+                     </HBox.margin>
+                  </Button>
                   <TextArea fx:id="positionsArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="53.0" prefWidth="402.0" promptText="You must use 10 ships">
                      <font>
                         <Font size="18.0" />
                      </font>
+                     <padding>
+                        <Insets top="5.0" />
+                     </padding>
                   </TextArea>
                   <Button fx:id="continueBattleButton" mnemonicParsing="false" onAction="#showGameView" prefHeight="39.0" prefWidth="118.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="Continue" textOverrun="LEADING_WORD_ELLIPSIS">
                      <font>
