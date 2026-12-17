@@ -17,7 +17,7 @@
 
 
 ## Desiciones
-- "Factory method" para ShipFactory
+- ~~"Factory method" para ShipFactory~~
 - "Facade" para Game
 - "Strategy" para la IA de ShootStrategy y RandomShot
 - A futuro, Memento, Observer, Iterator

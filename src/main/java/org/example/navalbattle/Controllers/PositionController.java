@@ -320,21 +320,8 @@ public class PositionController {
 
     // ========== About fleet ==========
     private void createFleet() {
-        fleet = new ArrayList<Ship>();
-
-        fleet.add(new Ship("Aircraft Carrier", 4));
-
-        for (int i = 0; i < 2; i++) {
-            fleet.add(new Ship("Submarine", 3));
-        }
-
-        for (int i = 0; i < 3; i++) {
-            fleet.add(new Ship("Destroyer", 2));
-        }
-
-        for (int i = 0; i < 4; i++) {
-            fleet.add(new Ship("Frigate", 1));
-        }
+        ShipFactory shipFactory = new ShipFactory();
+        fleet = shipFactory.createFleet();
     }
 
 
