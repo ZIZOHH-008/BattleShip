@@ -6,7 +6,6 @@ import java.util.Random;
 
 public class RandomShot implements IShootStrategy {
     private static final long serialVersionUID = 1L;
-
     private Random random = new Random();
 
 
@@ -15,9 +14,11 @@ public class RandomShot implements IShootStrategy {
         if (availableTargets == null || availableTargets.isEmpty()) {
             return null;
         }
-
         int index = random.nextInt(availableTargets.size());
-
         return availableTargets.get(index);
     }
+
+
+    @Override
+    public void updateLastShot(Cell lastTarget, ShotResult result) {}
 }

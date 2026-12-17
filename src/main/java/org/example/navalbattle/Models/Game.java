@@ -49,7 +49,6 @@ public class Game implements Serializable {
 
     // ========== About game flow ==========
     public ShotResult playerShoot(int row, int column) throws InvalidShot {
-
         if (finished) {
             throw new InvalidShot("The game has already finished.");
         }

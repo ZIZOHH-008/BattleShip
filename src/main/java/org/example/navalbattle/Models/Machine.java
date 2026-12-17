@@ -18,9 +18,9 @@ public class Machine extends Player {
         super("Bot");
 
         availableTargets = new ArrayList<Cell>();
-        shootStrategy = new RandomShot();
+        shootStrategy = new RandomShot();  //By default, it’s random
+        //On showGameView of PositionController, switch to thinking AI
     }
-
 
 
 
@@ -77,8 +77,22 @@ public class Machine extends Player {
         availableTargets.remove(target);
         lastTarget = target;
 
-        return target.receiveShot();
+        ShotResult result = target.receiveShot();
+        shootStrategy.updateLastShot(target, result);
+
+        return result;
     }
+
+
+
+    public void setShootStrategy(IShootStrategy shootStrategy) {
+        if (shootStrategy == null) {
+            throw new IllegalArgumentException("Strategy cannot be null.");
+        }
+
+        this.shootStrategy = shootStrategy;
+    }
+
 
 
     public void initializeTargets(Board targetBoard) {

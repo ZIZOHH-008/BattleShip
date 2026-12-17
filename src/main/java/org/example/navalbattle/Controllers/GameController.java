@@ -114,14 +114,6 @@ public class GameController {
 
 
     private void handleShot(StackPane cell, int row, int column) {
-        if (game.isFinished()) {
-            return;
-        }
-
-        if (game.getCurrentPlayer() != player) {
-            return;
-        }
-
         try {
             ShotResult result = game.playerShoot(row, column);
             BoardView.showShotResult(cell, result, true);

@@ -1,4 +1,6 @@
 ## Next
+- Implementar lo del nombre del jugador (ya está, falta usarlo)
+
 - Game, GameController, Gameview
 - PositionController y PositionView
 
@@ -10,8 +12,6 @@
 - Permitir continuar una partida o comenzar una nueva.
 - Evitar recuperar partidas que ya terminaron.
 
-- Que cuando haga un tocado, elija una a los lados
-
 
 <br>
 
@@ -19,8 +19,7 @@
 ## Desiciones
 - ~~"Factory method" para ShipFactory~~
 - "Facade" para Game
-- "Strategy" para la IA de ShootStrategy y RandomShot
-- A futuro, Memento, Observer, Iterator
+- ~~"Strategy" para la IA de ShootStrategy y RandomShot~~
 
 - Caché con persistencia. Serialización, tener en cuenta atributos
 - Archivos serializables pueden no tener extension
@@ -71,7 +70,7 @@ durante el juego normal (es decir, la opción está disponible solo antes de ini
 - UX y UI.
 - MVC
 
-- Implementar una estructura de datos (Pilas, Colas, Listas, Tablas).
+- ~~Implementar una estructura de datos (Pilas, Colas, Listas, Tablas)~~.
 - Cada uno Ramas, Commits y PR
 - excepciones de Java marcadas, no marcadas y propias.
 - Implementar archivos planos (nickname y cantidad de barcos hundidos) y serializables

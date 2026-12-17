@@ -586,6 +586,8 @@ public class PositionController {
 
     public void showGameView(ActionEvent event) throws IOException {
         Machine machine = new Machine();
+        machine.setShootStrategy(new AdjacentShot()); //Here, switch to thinking AI
+
         Game game = new Game(player, machine);
 
         NavigatorController navigator = new NavigatorController();
