@@ -1,6 +1,4 @@
 ## Next
-- Implementar lo del nombre del jugador (ya está, falta usarlo)
-
 - Game, GameController, Gameview
 - PositionController y PositionView
 

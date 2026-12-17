@@ -28,7 +28,7 @@ public class WelcomeController {
     void newGame(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
 
-        String nickname = nameCommanderField.getText();
+        String nickname = nameCommanderField.getText().trim();
         if (nickname == ""){
             nickname = "Human";
         }
