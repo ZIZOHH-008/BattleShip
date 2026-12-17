@@ -1,5 +1,4 @@
 ## Next
-- Implementar la visualización del tablero del oponente para verificación previa.
 - Guardar el estado de la partida después de cada jugada.
 - Guardar nickname y barcos hundidos.
 - Serializar los tableros.
@@ -7,21 +6,19 @@
 - Permitir continuar una partida o comenzar una nueva.
 - Evitar recuperar partidas que ya terminaron.
 
+
 - Instrucciones
 - TextFields
 - Agrandar letreros PositionView
+- Bookmark en cada cosa a exponer
 
 
 <br>
 
 
 ## Desiciones
-- ~~"Factory method" para ShipFactory~~
-- ~~"Strategy" para la IA de ShootStrategy y RandomShot~~
 - "Facade" para Game
-
-- Caché con persistencia. Serialización, tener en cuenta atributos
-- Archivos serializables pueden no tener extension
+- Caché con persistencia. Serialización, tener en cuenta atributos. Archivos serializables pueden no tener extension
 
 
 <br>
@@ -60,13 +57,10 @@
 
 
 ## _Transversales_
-- ~~Implementar una estructura de datos (Pilas, Colas, Listas, Tablas)~~.
 - Cada uno Ramas, Commits y PR
 - excepciones de Java marcadas, no marcadas y propias.
 - Implementar archivos planos (nickname y cantidad de barcos hundidos) y serializables
 (tableros)
-- Implementar figuras 2D para los barcos y elementos del juego (agua, tocado y
-hundido).
 - Implementa un patrón de diseño creacional, estructural y de comportamiento (Diferente a MVC y Singleton)
 - Javadoc
 

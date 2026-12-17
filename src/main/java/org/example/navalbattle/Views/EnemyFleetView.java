@@ -5,8 +5,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 
 import org.example.navalbattle.Models.Board;
 import org.example.navalbattle.Models.Ship;
@@ -40,12 +38,14 @@ public class EnemyFleetView {
 
 
     public void drawBoard(Board board) {
-        mainGrid.setAlignment(Pos.CENTER);
-        mainGrid.setGridLinesVisible(false);
         mainGrid.getChildren().clear();
 
-        for (int row = 0; row < board.getSize(); row++) {
+        mainGrid.setAlignment(Pos.CENTER);
+        mainGrid.setHgap(1);
+        mainGrid.setVgap(1);
+        mainGrid.setGridLinesVisible(false);
 
+        for (int row = 0; row < board.getSize(); row++) {
             for (int column = 0; column < board.getSize(); column++) {
 
                 StackPane cell = new StackPane();
@@ -54,16 +54,10 @@ public class EnemyFleetView {
                 cell.setMinSize(CELL_SIZE, CELL_SIZE);
                 cell.setMaxSize(CELL_SIZE, CELL_SIZE);
 
-                Rectangle background = new Rectangle(
-                        CELL_SIZE,
-                        CELL_SIZE
+                cell.setStyle(
+                        "-fx-background-color: #dbeafe;" +
+                                "-fx-border-color: #64748b;"
                 );
-
-                background.setMouseTransparent(true);
-                background.setFill(Color.LIGHTBLUE);
-                background.setStroke(Color.BLACK);
-
-                cell.getChildren().add(background);
 
                 mainGrid.add(cell, column, row);
             }
@@ -77,7 +71,6 @@ public class EnemyFleetView {
 
 
     private void drawShip(Ship ship) {
-
         ShipShape shipShape = new ShipShape(ship, CELL_SIZE);
 
         shipShape.setMouseTransparent(true);
