@@ -30,8 +30,6 @@ public class Game implements Serializable {
         this.machine = machine;
         this.machineBoard = machine.getPositionBoard();
 
-        machine.placeRandomFleet();
-
         this.turnQueue = new TurnQueue();
         this.turnQueue.initialize(player, machine);
 

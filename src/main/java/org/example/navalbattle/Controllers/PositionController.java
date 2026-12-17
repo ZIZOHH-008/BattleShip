@@ -24,6 +24,11 @@ import java.util.ArrayList;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
+import javafx.scene.Node;
+import javafx.scene.Parent;
+
+import org.example.navalbattle.Views.EnemyFleetView;
+
 
 
 
@@ -39,7 +44,6 @@ public class PositionController {
     @FXML private Label amountAircraftLabel;
     @FXML private Label amountDestroyerLabel;
     @FXML private Label amountSubmarineLabel;
-    @FXML private Button EnemyFleetButton;
 
     @FXML private TextArea positionsArea;
 
@@ -49,6 +53,9 @@ public class PositionController {
 
     @FXML private VBox shipList;
     @FXML private GridPane positionGrid;
+
+    @FXML private Button EnemyFleetButton;
+    private Machine machine;
 
     private static final int CELL_SIZE = 43;
 
@@ -78,12 +85,14 @@ public class PositionController {
 
 
 
+
     @FXML
     public void initialize() {
         continueBattleButton.setDisable(true);
         positionGrid.setFocusTraversable(true);
         positionGrid.setOnKeyPressed(event -> handleKeyPressed(event));
         continueBattleButton.setOnAction(event -> continueBattle(event));
+        EnemyFleetButton.setOnAction(this::showEnemyFleet);
     }
 
 
@@ -93,6 +102,9 @@ public class PositionController {
 
         createFleet();
 
+        machine = new Machine();
+        machine.placeRandomFleet();
+
         positionView.drawBoard();
 
         showAvailableShips();
@@ -100,7 +112,6 @@ public class PositionController {
 
         positionGrid.requestFocus();
     }
-
 
 
 
@@ -518,8 +529,7 @@ public class PositionController {
 
 
     public void showGameView(ActionEvent event) throws IOException {
-        Machine machine = new Machine();
-        machine.setShootStrategy(new AdjacentShot()); //Here, switch to thinking AI
+        machine.setShootStrategy(new AdjacentShot());
 
         Game game = new Game(player, machine);
 
@@ -540,6 +550,26 @@ public class PositionController {
     @FXML
     public void instructions() {
         alertBox.showInstructions();
+    }
+
+
+
+    private void showEnemyFleet(ActionEvent event) {
+        try {
+            Scene scene = ((Node) event.getSource()).getScene();
+            EnemyFleetView enemyFleetView = new EnemyFleetView();
+            Parent enemyRoot = enemyFleetView.load(
+                    machine.getPositionBoard(),
+                    () -> scene.setRoot(positionView.getRoot())
+            );
+            scene.setRoot(enemyRoot);
+
+        } catch (IOException exception) {
+            exception.printStackTrace();
+            positionsArea.appendText(
+                    "Could not load enemy fleet view.\n"
+            );
+        }
     }
 
 }

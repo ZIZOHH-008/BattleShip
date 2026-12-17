@@ -25,6 +25,7 @@ public class PositionView {
     private GridPane positionGrid;
     private Player player;
     private Board board;
+    private Parent root;
 
     private static final int CELL_SIZE = 43;
     private ShipShape previewShape;
@@ -38,6 +39,7 @@ public class PositionView {
         );
 
         Parent root = loader.load();
+        this.root = root;
         PositionController controller = loader.getController();
 
         positionGrid = (GridPane) loader.getNamespace().get("positionGrid");
@@ -49,6 +51,12 @@ public class PositionView {
 
         BoardView.createBoard(positionGrid);
 
+        return root;
+    }
+
+
+
+    public Parent getRoot() {
         return root;
     }
 

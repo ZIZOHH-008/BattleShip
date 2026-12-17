@@ -7,14 +7,18 @@
 - Permitir continuar una partida o comenzar una nueva.
 - Evitar recuperar partidas que ya terminaron.
 
+- Instrucciones
+- TextFields
+- Agrandar letreros PositionView
+
 
 <br>
 
 
 ## Desiciones
 - ~~"Factory method" para ShipFactory~~
-- "Facade" para Game
 - ~~"Strategy" para la IA de ShootStrategy y RandomShot~~
+- "Facade" para Game
 
 - Caché con persistencia. Serialización, tener en cuenta atributos
 - Archivos serializables pueden no tener extension
@@ -22,14 +26,7 @@
 
 <br>
 
-
-## H3 - Visualización del tablero de posición del oponente
-- Existe una opción o función que permita mostrar el tablero de posición del oponente (con todos los barcos ubicados).
-- La visualización debe ser clara y mostrar la disposición de la flota del oponente.
-- Esta opción debe estar disponible únicamente para fines de verificación y no
-durante el juego normal (es decir, la opción está disponible solo antes de iniciar el juego).
-
-  
+ 
 ## H5 - Guardar progreso
 - El sistema guarda automáticamente el estado del juego tras cada jugada, ya sea realizada por el jugador o por la máquina.
 
@@ -49,6 +46,7 @@ durante el juego normal (es decir, la opción está disponible solo antes de ini
   que se encontraba, sin pérdida de datos.
 
 
+
 ## H6 - Inicio del juego
 - Al volver a iniciar sesión, el sistema debe consultar al usuario si desea cargar el archivo de guardado más reciente o iniciar un nuevo juego. 
     - Si el usuario desea
@@ -62,9 +60,6 @@ durante el juego normal (es decir, la opción está disponible solo antes de ini
 
 
 ## _Transversales_
-- UX y UI.
-- MVC
-
 - ~~Implementar una estructura de datos (Pilas, Colas, Listas, Tablas)~~.
 - Cada uno Ramas, Commits y PR
 - excepciones de Java marcadas, no marcadas y propias.

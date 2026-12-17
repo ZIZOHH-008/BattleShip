@@ -191,7 +191,7 @@
             <Region prefHeight="65.0" prefWidth="1200.0" />
             <HBox alignment="CENTER_RIGHT" prefHeight="126.0" prefWidth="1200.0">
                <children>
-                  <Button fx:id="EnemyFleetButton" mnemonicParsing="false" onAction="#showGameView" prefHeight="39.0" prefWidth="203.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="View Enemy Fleet" textOverrun="LEADING_WORD_ELLIPSIS">
+                  <Button fx:id="EnemyFleetButton" mnemonicParsing="false" prefHeight="39.0" prefWidth="203.0" style="-fx-border-radius: 20; -fx-background-radius: 20; -fx-border-color: #2F4F4F; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0.2, 0, 4);;" text="View Enemy Fleet" textOverrun="LEADING_WORD_ELLIPSIS">
                      <font>
                         <Font name="Noto Sans Bold" size="18.0" />
                      </font>
