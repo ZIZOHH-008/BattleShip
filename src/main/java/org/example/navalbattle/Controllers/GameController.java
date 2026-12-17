@@ -394,11 +394,7 @@ public class GameController {
 
 
     private void showFinalView() throws IOException {
-        boolean playerWon = game.getWinner() == player;
-
-        Node source = turnLabel;
-        source.getScene().setRoot(
-                new FinalView().load(playerWon)
-        );
+        NavigatorController navigator = new NavigatorController();
+        navigator.showFinalView(turnLabel, game, player);
     }
 }
