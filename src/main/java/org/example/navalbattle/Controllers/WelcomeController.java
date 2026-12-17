@@ -29,6 +29,9 @@ public class WelcomeController {
         Node source = (Node) event.getSource();
 
         String nickname = nameCommanderField.getText();
+        if (nickname == ""){
+            nickname = "Human";
+        }
         Player player = new Player(nickname);
 
         source.getScene().setRoot(new PositionView(player).load());

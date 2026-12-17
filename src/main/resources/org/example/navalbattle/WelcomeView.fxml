@@ -42,7 +42,7 @@
                   <Font size="20.0" />
                </font>
             </Label>
-            <TextField fx:id="nameCommanderField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="39.0" prefWidth="264.0" promptText="Player 1...">
+            <TextField fx:id="nameCommanderField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="39.0" prefWidth="264.0" promptText="Human">
                <font>
                   <Font size="18.0" />
                </font></TextField>

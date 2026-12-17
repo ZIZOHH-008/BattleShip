@@ -288,7 +288,7 @@ public class GameController {
         }
 
         if (game.getCurrentPlayer() == player) {
-            turnLabel.setText("You");
+            turnLabel.setText(player.getNickname());
         } else {
             turnLabel.setText("Bot");
         }
