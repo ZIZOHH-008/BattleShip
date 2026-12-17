@@ -127,6 +127,9 @@ public class GameController {
             BoardView.showShotResult(cell, result, true);
             updateRemainingShips();
             updateTurnLabel();
+            if (result == ShotResult.SUNK) {
+                updateSunkShip(game.getMachine(), mainGrid);
+            }
 
             if (!game.isFinished()
                     && game.getCurrentPlayer() == game.getMachine()) {
@@ -199,6 +202,28 @@ public class GameController {
                 "-fx-background-radius: " + cornerRadius + ";" +
                 "-fx-border-color: " + SHIP_BORDER_COLOR + ";" +
                 "-fx-border-radius: " + cornerRadius + ";";
+    }
+
+
+
+    private void updateSunkShip(Player target, GridPane grid) {
+        for (Ship ship : target.getPositionBoard().getShips()) {
+            if (!ship.isSunk()) {
+                continue;
+            }
+
+            for (ShipComponent component : ship.getComponents()) {
+                StackPane cell = getCellPane(
+                        component.getRow(),
+                        component.getColumn(),
+                        grid
+                );
+
+                if (cell != null) {
+                    BoardView.showShotResult(cell, ShotResult.SUNK, false);
+                }
+            }
+        }
     }
 
 
@@ -317,6 +342,9 @@ public class GameController {
                     target.getColumn(),
                     positionGrid
             );
+            if (result == ShotResult.SUNK) {
+                updateSunkShip(player, positionGrid);
+            }
 
             if (cell != null) {
                 BoardView.showShotResult(cell, result, false);

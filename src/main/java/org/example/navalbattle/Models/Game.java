@@ -150,4 +150,14 @@ public class Game implements Serializable {
     public Player getWinner() {
         return winner;
     }
+
+
+    public Ship getSunkShip(Player target) {
+        for (Ship ship : target.getPositionBoard().getShips()) {
+            if (ship.isSunk()) {
+                return ship;
+            }
+        }
+        return null;
+    }
 }

@@ -1,8 +1,5 @@
 ## Next
-- Arreglar TextAreas
 - PositionController y PositionView
-- Marcar de rojo todo el cuerpo del barco eliminado
-- Después de iniciado el juego los barcos no pueden ser movidos ni modificados.
 - Comprobar las condiciones de victoria y derrota y final view.
 
 - Implementar la visualización del tablero del oponente para verificación previa.

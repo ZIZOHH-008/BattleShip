@@ -1,6 +1,7 @@
 package org.example.navalbattle.Views;
 
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.control.Label;
@@ -47,7 +48,20 @@ public class BoardView {
             return;
         }
 
-        Label marker = new Label();
+        Label marker = null;
+
+        for (Node node : cell.getChildren()) {
+            if (node instanceof Label) {
+                marker = (Label) node;
+                break;
+            }
+        }
+
+        if (marker == null) {
+            marker = new Label();
+            marker.setMouseTransparent(true);
+            cell.getChildren().add(marker);
+        }
 
         if (result == ShotResult.WATER) {
             marker.setText("X");
@@ -67,8 +81,5 @@ public class BoardView {
                         "-fx-font-weight: bold;" +
                         "-fx-text-fill: #000000;"
         );
-
-        marker.setMouseTransparent(true);
-        cell.getChildren().add(marker);
     }
 }
