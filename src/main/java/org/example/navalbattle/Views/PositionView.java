@@ -1,5 +1,9 @@
 package org.example.navalbattle.Views;
 
+import javafx.event.EventHandler;
+import javafx.geometry.Point2D;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -64,7 +68,40 @@ public class PositionView {
     }
 
 
+    public void updateDraggedShipPosition(
+            ShipShape draggedShipShape,
+            Pane dragLayer,
+            double sceneX,
+            double sceneY
+    ) {
+        Point2D position = dragLayer.sceneToLocal(sceneX, sceneY);
 
+        draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
+        draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+    }
+
+
+    public void showShipType(
+            StackPane pane,
+            Ship availableShip,
+            EventHandler<MouseEvent> dragHandler
+    ) {
+        pane.getChildren().clear();
+
+        if (availableShip == null) {
+            pane.setDisable(true);
+            pane.setOnMousePressed(null);
+            return;
+        }
+
+        pane.setDisable(false);
+
+        ShipShape shipShape = new ShipShape(availableShip, 30);
+        shipShape.setMouseTransparent(true);
+
+        pane.getChildren().add(shipShape);
+        pane.setOnMousePressed(dragHandler);
+    }
 
 
     public void drawBoard() {

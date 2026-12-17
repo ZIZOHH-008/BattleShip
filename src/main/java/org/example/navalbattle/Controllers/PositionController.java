@@ -149,7 +149,12 @@ public class PositionController {
 
                 dragLayer.getChildren().add(draggedShipShape);
 
-                updateDraggedShipPosition(lastSceneX, lastSceneY);
+                positionView.updateDraggedShipPosition(
+                        draggedShipShape,
+                        dragLayer,
+                        lastSceneX,
+                        lastSceneY
+                );
 
                 keyEvent.consume();
             }
@@ -180,7 +185,12 @@ public class PositionController {
         lastSceneX = event.getSceneX();
         lastSceneY = event.getSceneY();
 
-        updateDraggedShipPosition(lastSceneX, lastSceneY);
+        positionView.updateDraggedShipPosition(
+                draggedShipShape,
+                dragLayer,
+                lastSceneX,
+                lastSceneY
+        );
 
         Point2D position = positionGrid.sceneToLocal(
                 lastSceneX,
@@ -202,16 +212,8 @@ public class PositionController {
 
             showShipPreview(row, column);
         } else {
-            removeShipPreview();
+            clearShipPreview();
         }
-    }
-
-
-    private void updateDraggedShipPosition(double sceneX, double sceneY) {
-        Point2D position = dragLayer.sceneToLocal(sceneX, sceneY);
-
-        draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
-        draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
     }
 
 
@@ -304,7 +306,7 @@ public class PositionController {
         int row = previewRow;
         int column = previewColumn;
 
-        removeShipPreview();
+        clearShipPreview();
         selectedShip.rotate();
 
         if (row >= 0 && column >= 0) {
@@ -333,8 +335,6 @@ public class PositionController {
 
 
     private void showShipType(StackPane pane, String shipName) {
-        pane.getChildren().clear();
-
         Ship availableShip = null;
 
         for (int i = 0; i < fleet.size(); i++) {
@@ -346,23 +346,18 @@ public class PositionController {
             }
         }
 
-        if (availableShip == null) {
-            pane.setDisable(true);
-            return;
-        }
-
-        pane.setDisable(false);
-
-        ShipShape shipShape = new ShipShape(availableShip, 30);
-        shipShape.setMouseTransparent(true);
-        pane.getChildren().add(shipShape);
-
         Ship selectedAvailableShip = availableShip;
 
-        pane.setOnMousePressed(event -> {
-            startShipDrag(selectedAvailableShip, event);
-            event.consume();
-        });
+        positionView.showShipType(
+                pane,
+                selectedAvailableShip,
+                event -> {
+                    if (selectedAvailableShip != null) {
+                        startShipDrag(selectedAvailableShip, event);
+                    }
+                    event.consume();
+                }
+        );
     }
 
 
@@ -404,7 +399,7 @@ public class PositionController {
 
     // ========== About board ==========
     private void showShipPreview(int row, int column) {
-        removeShipPreview();
+        clearShipPreview();
 
         if (selectedShip == null || selectedShip.isPlaced()) {
             return;
@@ -438,7 +433,7 @@ public class PositionController {
 
 
 
-    private void removeShipPreview() {
+    private void clearShipPreview() {
         positionView.removeShipPreview(previewShape);
 
         previewShape = null;
@@ -449,7 +444,7 @@ public class PositionController {
 
 
     private boolean placeSelectedShip(int row, int column) {
-        removeShipPreview();
+        clearShipPreview();
         if (selectedShip == null) {
             positionsArea.appendText("Select a ship first.\n");
             return false;
