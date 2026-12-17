@@ -58,7 +58,6 @@ public class PositionController {
     private Ship selectedShip;
     private ArrayList<Ship> fleet;
 
-    private ShipShape previewShape;
     private int previewRow = -1;
     private int previewColumn = -1;
 
@@ -408,7 +407,11 @@ public class PositionController {
         previewRow = row;
         previewColumn = column;
 
-        selectedShip.place(row, column, selectedShip.getOrientation());
+        selectedShip.place(
+                row,
+                column,
+                selectedShip.getOrientation()
+        );
 
         boolean valid = board.canPlaceShip(selectedShip);
 
@@ -418,25 +421,14 @@ public class PositionController {
             return;
         }
 
-        previewShape = new ShipShape(selectedShip, CELL_SIZE);
-        previewShape.setOpacity(0.5);
-        previewShape.setMouseTransparent(true);
-
-        positionGrid.add(previewShape, column, row);
-
-        if (selectedShip.getOrientation() == Orientation.HORIZONTAL) {
-            GridPane.setColumnSpan(previewShape, selectedShip.getSize());
-        } else {
-            GridPane.setRowSpan(previewShape, selectedShip.getSize());
-        }
+        positionView.showShipPreview(selectedShip, row, column);
     }
 
 
 
     private void clearShipPreview() {
-        positionView.removeShipPreview(previewShape);
+        positionView.removeShipPreview();
 
-        previewShape = null;
         previewRow = -1;
         previewColumn = -1;
     }

@@ -27,22 +27,7 @@ public class PositionView {
     private Board board;
 
     private static final int CELL_SIZE = 43;
-
-
-
-    public PositionView(Player player) {
-        this.player = player;
-    }
-
-
-
-    public void setPlayer(Player player) {
-        this.player = player;
-        this.board = player.getPositionBoard();
-    }
-
-
-
+    private ShipShape previewShape;
 
 
 
@@ -68,42 +53,23 @@ public class PositionView {
     }
 
 
-    public void updateDraggedShipPosition(
-            ShipShape draggedShipShape,
-            Pane dragLayer,
-            double sceneX,
-            double sceneY
-    ) {
-        Point2D position = dragLayer.sceneToLocal(sceneX, sceneY);
 
-        draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
-        draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+    public PositionView(Player player) {
+        this.player = player;
     }
 
 
-    public void showShipType(
-            StackPane pane,
-            Ship availableShip,
-            EventHandler<MouseEvent> dragHandler
-    ) {
-        pane.getChildren().clear();
 
-        if (availableShip == null) {
-            pane.setDisable(true);
-            pane.setOnMousePressed(null);
-            return;
-        }
-
-        pane.setDisable(false);
-
-        ShipShape shipShape = new ShipShape(availableShip, 30);
-        shipShape.setMouseTransparent(true);
-
-        pane.getChildren().add(shipShape);
-        pane.setOnMousePressed(dragHandler);
+    public void setPlayer(Player player) {
+        this.player = player;
+        this.board = player.getPositionBoard();
     }
 
 
+
+
+
+    // ========= Draw ==========
     public void drawBoard() {
         positionGrid.getChildren().clear();
 
@@ -158,9 +124,72 @@ public class PositionView {
 
 
 
-    public void removeShipPreview(ShipShape previewShape) {
+
+
+    // ========= idk ==========
+    public void updateDraggedShipPosition(
+            ShipShape draggedShipShape,
+            Pane dragLayer,
+            double sceneX,
+            double sceneY
+    ) {
+        Point2D position = dragLayer.sceneToLocal(sceneX, sceneY);
+
+        draggedShipShape.setLayoutX(position.getX() - CELL_SIZE / 2);
+        draggedShipShape.setLayoutY(position.getY() - CELL_SIZE / 2);
+    }
+
+
+
+
+    public void showShipType(
+            StackPane pane,
+            Ship availableShip,
+            EventHandler<MouseEvent> dragHandler
+    ) {
+        pane.getChildren().clear();
+
+        if (availableShip == null) {
+            pane.setDisable(true);
+            pane.setOnMousePressed(null);
+            return;
+        }
+
+        pane.setDisable(false);
+
+        ShipShape shipShape = new ShipShape(availableShip, 30);
+        shipShape.setMouseTransparent(true);
+
+        pane.getChildren().add(shipShape);
+        pane.setOnMousePressed(dragHandler);
+    }
+
+
+
+
+
+    public void showShipPreview(Ship ship, int row, int column) {
+        previewShape = new ShipShape(ship, CELL_SIZE);
+
+        previewShape.setOpacity(0.5);
+        previewShape.setMouseTransparent(true);
+
+        positionGrid.add(previewShape, column, row);
+
+        if (ship.getOrientation() == Orientation.HORIZONTAL) {
+            GridPane.setColumnSpan(previewShape, ship.getSize());
+        } else {
+            GridPane.setRowSpan(previewShape, ship.getSize());
+        }
+    }
+
+
+
+
+    public void removeShipPreview() {
         if (previewShape != null) {
             positionGrid.getChildren().remove(previewShape);
+            previewShape = null;
         }
     }
 }
