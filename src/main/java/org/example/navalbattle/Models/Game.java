@@ -1,7 +1,5 @@
-
 package org.example.navalbattle.Models;
 
-import org.example.navalbattle.Utils.MoveStack;
 import org.example.navalbattle.Utils.TurnQueue;
 
 import java.io.Serializable;
@@ -15,7 +13,6 @@ public class Game implements Serializable {
     private Machine machine;
     private Board machineBoard;
     private TurnQueue turnQueue;
-    private MoveStack moveStack;
 
     private boolean started;
     private boolean finished;
@@ -39,8 +36,6 @@ public class Game implements Serializable {
         this.turnQueue.initialize(player, machine);
 
         machine.initializeTargets(player.getPositionBoard());
-
-        this.moveStack = new MoveStack();
 
         this.started = true;
         this.finished = false;

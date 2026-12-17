@@ -272,14 +272,25 @@ public class GameController {
     private void updateTurnLabel() {
         if (game.isFinished()) {
             turnLabel.setText("End");
+
             if (!gameResultShown) {
-                if (game.getWinner() == player) {
-                    actionsField.appendText("Winner: You\n");
-                } else {
-                    actionsField.appendText("Winner: Bot\n");
-                }
                 gameResultShown = true;
+
+                PauseTransition delay = new PauseTransition(
+                        Duration.seconds(3)
+                );
+
+                delay.setOnFinished(event -> {
+                    try {
+                        showFinalView();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                });
+
+                delay.play();
             }
+
             updateBoardInteraction();
             return;
         }
@@ -289,6 +300,7 @@ public class GameController {
         } else {
             turnLabel.setText("Bot");
         }
+
         updateBoardInteraction();
     }
 
@@ -381,8 +393,12 @@ public class GameController {
     }
 
 
-    public void showFinalView(ActionEvent event) throws IOException {
-        Node source = (Node) event.getSource();
-        source.getScene().setRoot(new FinalView().load());
+    private void showFinalView() throws IOException {
+        boolean playerWon = game.getWinner() == player;
+
+        Node source = turnLabel;
+        source.getScene().setRoot(
+                new FinalView().load(playerWon)
+        );
     }
 }

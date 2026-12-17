@@ -1,6 +1,6 @@
 ## Next
+- Game, GameController, Gameview
 - PositionController y PositionView
-- Comprobar las condiciones de victoria y derrota y final view.
 
 - Implementar la visualización del tablero del oponente para verificación previa.
 - Guardar el estado de la partida después de cada jugada.
