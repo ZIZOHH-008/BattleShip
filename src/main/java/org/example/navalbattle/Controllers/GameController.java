@@ -14,6 +14,7 @@ import javafx.util.Duration;
 import org.example.navalbattle.Models.AlertBox;
 import org.example.navalbattle.Models.Board;
 import org.example.navalbattle.Models.Cell;
+import org.example.navalbattle.Models.CellState;
 import org.example.navalbattle.Models.Game;
 import org.example.navalbattle.Models.IAlertBox;
 import org.example.navalbattle.Models.InvalidShot;
@@ -26,6 +27,7 @@ import org.example.navalbattle.Models.ShotResult;
 import org.example.navalbattle.Saved.SavedGame;
 import org.example.navalbattle.Views.BoardView;
 import org.example.navalbattle.Views.FinalView;
+
 
 import java.io.IOException;
 
@@ -82,10 +84,13 @@ public class GameController {
         gameResultShown = false;
 
         drawPlayerFleet();
+        restoreBoards();                // NEW
         configureMainBoardClicks();
 
         updateRemainingShips();
         updateTurnLabel();
+        saveProgress();                 // NEW
+        playMachineTurn();              // NEW
     }
 
 
@@ -221,6 +226,39 @@ public class GameController {
                 }
             }
         }
+    }
+
+
+
+
+
+
+    // ========== Restore saved game ==========
+    private void restoreBoard(Board board, GridPane grid, boolean isMainBoard) {   // NEW
+        for (int row = 0; row < board.getSize(); row++) {
+            for (int column = 0; column < board.getSize(); column++) {
+                CellState state = board.getCell(row, column).getState();
+                StackPane pane = getCellPane(row, column, grid);
+
+                if (state == CellState.WATER) {
+                    BoardView.showShotResult(pane, ShotResult.WATER, isMainBoard);
+                } else if (state == CellState.HIT) {
+                    BoardView.showShotResult(pane, ShotResult.HIT, isMainBoard);
+                } else if (state == CellState.SUNK) {
+                    BoardView.showShotResult(pane, ShotResult.SUNK, isMainBoard);
+                }
+            }
+        }
+    }
+
+
+
+    private void restoreBoards() {                                                  // NEW
+        restoreBoard(positionBoard, positionGrid, false);
+        restoreBoard(game.getMachine().getPositionBoard(), mainGrid, true);
+
+        updateSunkShip(player, positionGrid);
+        updateSunkShip(game.getMachine(), mainGrid);
     }
 
 
@@ -407,6 +445,9 @@ public class GameController {
 
     @FXML
     void exitGame(ActionEvent event) throws IOException {
+        if (machineTurnDelay != null) {                 // NEW
+            machineTurnDelay.stop();
+        }
         new NavigatorController().exitToWelcome(event);
     }
 
