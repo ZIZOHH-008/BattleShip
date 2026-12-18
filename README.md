@@ -1,6 +1,5 @@
 ## Next
 - Usar hilos (¿cambiar en PauseTransition?)
-
 - Javadoc (una Rama Con y una Sin Javadoc)
 - Bookmark en cada cosa a exponer
 
