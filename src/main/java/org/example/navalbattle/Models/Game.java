@@ -46,9 +46,9 @@ public class Game implements Serializable {
 
 
     // ========== About game flow ==========
-    public ShotResult playerShoot(int row, int column) throws InvalidShot {
+    public ShotResult playerShoot(int row, int column) throws InvalidShot, GameOver {
         if (finished) {
-            throw new InvalidShot("The game has already finished.");
+            throw new GameOver("The game has already finished.");
         }
 
         if (turnQueue.getCurrentPlayer() != player) {
@@ -78,10 +78,10 @@ public class Game implements Serializable {
 
 
 
-    public ShotResult machineShoot() throws InvalidShot {
+    public ShotResult machineShoot() throws InvalidShot, GameOver {
 
         if (finished) {
-            throw new InvalidShot("The game has already finished.");
+            throw new GameOver("The game has already finished.");
         }
 
         if (turnQueue.getCurrentPlayer() != machine) {
