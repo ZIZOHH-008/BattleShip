@@ -23,7 +23,7 @@ import org.example.navalbattle.Models.Player;
 import org.example.navalbattle.Models.Ship;
 import org.example.navalbattle.Models.ShipComponent;
 import org.example.navalbattle.Models.ShotResult;
-
+import org.example.navalbattle.Saved.SavedGame;
 import org.example.navalbattle.Views.BoardView;
 import org.example.navalbattle.Views.FinalView;
 
@@ -55,6 +55,7 @@ public class GameController {
     private static final String SHIP_COLOR = "#334155";
     private static final String SHIP_BORDER_COLOR = "#000000";
     private static final int SHIP_CORNER_RADIUS = 10;
+    private final SavedGame savedGame = new SavedGame();
 
 
 
@@ -116,9 +117,13 @@ public class GameController {
     private void handleShot(StackPane cell, int row, int column) {
         try {
             ShotResult result = game.playerShoot(row, column);
+
+            saveProgress();
+
             BoardView.showShotResult(cell, result, true);
             updateRemainingShips();
             updateTurnLabel();
+
             if (result == ShotResult.SUNK) {
                 updateSunkShip(game.getMachine(), mainGrid);
             }
@@ -340,12 +345,17 @@ public class GameController {
 
         try {
             ShotResult result = game.machineShoot();
+
+            saveProgress();
+
             Cell target = game.getMachine().getLastTarget();
+
             StackPane cell = getCellPane(
                     target.getRow(),
                     target.getColumn(),
                     positionGrid
             );
+
             if (result == ShotResult.SUNK) {
                 updateSunkShip(player, positionGrid);
             }
@@ -353,6 +363,7 @@ public class GameController {
             if (cell != null) {
                 BoardView.showShotResult(cell, result, false);
             }
+
             updateRemainingShips();
             updateTurnLabel();
 
@@ -371,8 +382,23 @@ public class GameController {
 
 
 
+    // ========== Save Game ==========
+    private void saveProgress() {
+        try {
+            savedGame.save(game);
+        } catch (IOException exception) {
+            actionsField.appendText(
+                    "Error saving game: " + exception.getMessage() + "\n"
+            );
+        }
+    }
 
-    // ========== Navigation and instructions ==========
+
+
+
+
+
+    // ========== idk ==========
     @FXML
     public void instructions() {
         alertBox.showInstructions();
@@ -389,4 +415,5 @@ public class GameController {
         NavigatorController navigator = new NavigatorController();
         navigator.showFinalView(turnLabel, game, player);
     }
+
 }

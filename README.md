@@ -1,29 +1,23 @@
 ## Next
-- Guardar el estado de la partida después de cada jugada.
-- Guardar nickname y barcos hundidos.
-- Serializar los tableros.
-- Detectar si existe una partida guardada.
-- Permitir continuar una partida o comenzar una nueva.
-- Evitar recuperar partidas que ya terminaron.
-
-
-- Instrucciones
-- TextFields
-- Agrandar letreros PositionView
-- Bookmark en cada cosa a exponer
-
-
-<br>
-
-
-## Desiciones
+- Revisar HU-5 (carperta Saved)
+- HU-6
+- Usar hilos
 - "Facade" para Game
-- Caché con persistencia. Serialización, tener en cuenta atributos. Archivos serializables pueden no tener extension
+- Buscar y poner bookmark a excepciones marcadas, no marcadas y propias.
+- El menú de Instrucciones en AlertBox.java
+- TextFields de Position y Game view
+- Agrandar letreros de PositionView 
+
+- Cada uno Ramas, Commits y PR
+- Bookmark en cada cosa a exponer
+- Javadoc (último, Rama Con y Sin Javadoc)
+
 
 
 <br>
 
- 
+
+
 ## H5 - Guardar progreso
 - El sistema guarda automáticamente el estado del juego tras cada jugada, ya sea realizada por el jugador o por la máquina.
 
@@ -43,6 +37,7 @@
   que se encontraba, sin pérdida de datos.
 
 
+  
 
 ## H6 - Inicio del juego
 - Al volver a iniciar sesión, el sistema debe consultar al usuario si desea cargar el archivo de guardado más reciente o iniciar un nuevo juego. 
@@ -52,21 +47,10 @@
 - Verificar que si el estado del último juego guardado ya terminó debe iniciar uno nuevo.
 
 
-<br>
-<br>
-
-
-## _Transversales_
-- Cada uno Ramas, Commits y PR
-- excepciones de Java marcadas, no marcadas y propias.
-- Implementar archivos planos (nickname y cantidad de barcos hundidos) y serializables
-(tableros)
-- Implementa un patrón de diseño creacional, estructural y de comportamiento (Diferente a MVC y Singleton)
-- Javadoc
-
 
 <br>
 <br>
+
 
 
 ## _Developers_

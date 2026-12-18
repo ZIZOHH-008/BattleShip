@@ -4,7 +4,6 @@ import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import org.example.navalbattle.Models.Game;
-import org.example.navalbattle.Models.Machine;
 import org.example.navalbattle.Models.Player;
 import org.example.navalbattle.Views.FinalView;
 import org.example.navalbattle.Views.GameView;

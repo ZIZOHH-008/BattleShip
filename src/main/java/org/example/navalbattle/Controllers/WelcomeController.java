@@ -29,7 +29,7 @@ public class WelcomeController {
         Node source = (Node) event.getSource();
 
         String nickname = nameCommanderField.getText().trim();
-        if (nickname == ""){
+        if (nickname.isEmpty()){
             nickname = "Human";
         }
         Player player = new Player(nickname);
