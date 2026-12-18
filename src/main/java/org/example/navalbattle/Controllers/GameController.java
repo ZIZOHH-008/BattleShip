@@ -14,18 +14,19 @@ import javafx.util.Duration;
 import org.example.navalbattle.Models.AlertBox;
 import org.example.navalbattle.Models.Board;
 import org.example.navalbattle.Models.Cell;
+import org.example.navalbattle.Models.CellState;
 import org.example.navalbattle.Models.Game;
+import org.example.navalbattle.Models.GameFacade;
+import org.example.navalbattle.Models.GameOver;
 import org.example.navalbattle.Models.IAlertBox;
 import org.example.navalbattle.Models.InvalidShot;
-import org.example.navalbattle.Models.Machine;
 import org.example.navalbattle.Models.Orientation;
 import org.example.navalbattle.Models.Player;
 import org.example.navalbattle.Models.Ship;
 import org.example.navalbattle.Models.ShipComponent;
 import org.example.navalbattle.Models.ShotResult;
-import org.example.navalbattle.Saved.SavedGame;
 import org.example.navalbattle.Views.BoardView;
-import org.example.navalbattle.Views.FinalView;
+
 
 import java.io.IOException;
 
@@ -49,13 +50,11 @@ public class GameController {
     private final IAlertBox alertBox = new AlertBox();
     private boolean gameResultShown;
     private Player player;
-    private Game game;
+    private GameFacade facade;
     private Board positionBoard;
-    private static final int TOTAL_SHIPS = 10;
     private static final String SHIP_COLOR = "#334155";
     private static final String SHIP_BORDER_COLOR = "#000000";
     private static final int SHIP_CORNER_RADIUS = 10;
-    private final SavedGame savedGame = new SavedGame();
 
 
 
@@ -70,20 +69,36 @@ public class GameController {
 
 
     public void setGame(Game game) {
-        this.game = game;
-        this.player = game.getPlayer();
-
+        this.facade = new GameFacade(game);
+        this.player = facade.getPlayer();
         this.positionBoard = player.getPositionBoard();
 
+        prepareMachineTurn();
+        drawBoards();
+        refreshGameInfo();
+        saveProgress();
+        playMachineTurn();
+    }
+
+
+
+    private void prepareMachineTurn() {
         machineTurnDelay = new PauseTransition(Duration.seconds(0.7));
-
         machineTurnDelay.setOnFinished(event -> executeMachineShot());
-
         gameResultShown = false;
+    }
 
+
+
+    private void drawBoards() {
         drawPlayerFleet();
+        restoreBoards();
         configureMainBoardClicks();
+    }
 
+
+
+    private void refreshGameInfo() {
         updateRemainingShips();
         updateTurnLabel();
     }
@@ -116,25 +131,21 @@ public class GameController {
 
     private void handleShot(StackPane cell, int row, int column) {
         try {
-            ShotResult result = game.playerShoot(row, column);
+            ShotResult result = facade.playerShoot(row, column);
 
             saveProgress();
 
             BoardView.showShotResult(cell, result, true);
-            updateRemainingShips();
-            updateTurnLabel();
+            refreshGameInfo();
 
             if (result == ShotResult.SUNK) {
-                updateSunkShip(game.getMachine(), mainGrid);
+                updateSunkShip(facade.getMachine(), mainGrid);
             }
 
-            if (!game.isFinished()
-                    && game.getCurrentPlayer() == game.getMachine()) {
-                playMachineTurn();
-            }
+            playMachineTurn();
 
-        } catch (InvalidShot exception) {
-            actionsField.appendText(exception.getMessage() + "\n");
+        } catch (InvalidShot | GameOver exception) {
+            actionsField.setText(exception.getMessage());
         }
     }
 
@@ -228,6 +239,39 @@ public class GameController {
 
 
 
+    // ========== Restore saved game ==========
+    private void restoreBoard(Board board, GridPane grid, boolean isMainBoard) {
+        for (int row = 0; row < board.getSize(); row++) {
+            for (int column = 0; column < board.getSize(); column++) {
+                CellState state = board.getCell(row, column).getState();
+                StackPane pane = getCellPane(row, column, grid);
+
+                if (state == CellState.WATER) {
+                    BoardView.showShotResult(pane, ShotResult.WATER, isMainBoard);
+                } else if (state == CellState.HIT) {
+                    BoardView.showShotResult(pane, ShotResult.HIT, isMainBoard);
+                } else if (state == CellState.SUNK) {
+                    BoardView.showShotResult(pane, ShotResult.SUNK, isMainBoard);
+                }
+            }
+        }
+    }
+
+
+
+    private void restoreBoards() {
+        restoreBoard(positionBoard, positionGrid, false);
+        restoreBoard(facade.getMachine().getPositionBoard(), mainGrid, true);
+
+        updateSunkShip(player, positionGrid);
+        updateSunkShip(facade.getMachine(), mainGrid);
+    }
+
+
+
+
+
+
     // ========== Board utilities ==========
     private StackPane getCellPane(int row, int column, GridPane grid) {
         for (Node node : grid.getChildren()) {
@@ -252,47 +296,25 @@ public class GameController {
 
     // ========== Game information ==========
     private void updateRemainingShips() {
-        if (player == null || game == null) {
+        if (facade == null) {
             return;
         }
-        Machine machine = game.getMachine();
 
-        int playerRemaining = TOTAL_SHIPS - player.getSunkShipsCount();
-        int machineRemaining = TOTAL_SHIPS - machine.getSunkShipsCount();
-
-        remainingPlayerLabel.setText(String.valueOf(playerRemaining));
-        remainingBotLabel.setText(String.valueOf(machineRemaining));
+        remainingPlayerLabel.setText(String.valueOf(facade.remainingPlayerShips()));
+        remainingBotLabel.setText(String.valueOf(facade.remainingMachineShips()));
     }
 
 
 
     private void updateTurnLabel() {
-        if (game.isFinished()) {
+        if (facade.isFinished()) {
             turnLabel.setText("End");
-
-            if (!gameResultShown) {
-                gameResultShown = true;
-
-                PauseTransition delay = new PauseTransition(
-                        Duration.seconds(3)
-                );
-
-                delay.setOnFinished(event -> {
-                    try {
-                        showFinalView();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                });
-
-                delay.play();
-            }
-
+            scheduleFinalView();
             updateBoardInteraction();
             return;
         }
 
-        if (game.getCurrentPlayer() == player) {
+        if (facade.isPlayerTurn()) {
             turnLabel.setText(player.getNickname());
         } else {
             turnLabel.setText("Bot");
@@ -303,8 +325,29 @@ public class GameController {
 
 
 
+    private void scheduleFinalView() {
+        if (gameResultShown) {
+            return;
+        }
+        gameResultShown = true;
+
+        PauseTransition delay = new PauseTransition(Duration.seconds(3));
+
+        delay.setOnFinished(event -> {
+            try {
+                showFinalView();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        delay.play();
+    }
+
+
+
     private void updateBoardInteraction() {
-        boolean playerTurn = (!game.isFinished() && game.getCurrentPlayer() == player);
+        boolean playerTurn = (!facade.isFinished() && facade.isPlayerTurn());
         for (Node node : mainGrid.getChildren()) {
             node.setMouseTransparent(!playerTurn);
         }
@@ -317,12 +360,7 @@ public class GameController {
 
     // ========== Machine turn ==========
     private void playMachineTurn() {
-        if (game.isFinished()) {
-            updateTurnLabel();
-            return;
-        }
-
-        if (game.getCurrentPlayer() != game.getMachine()) {
+        if (facade.isFinished() || !facade.isMachineTurn()) {
             updateTurnLabel();
             return;
         }
@@ -333,48 +371,42 @@ public class GameController {
 
 
     private void executeMachineShot() {
-        if (game.isFinished()) {
-            updateTurnLabel();
-            return;
-        }
-
-        if (game.getCurrentPlayer() != game.getMachine()) {
+        if (facade.isFinished() || !facade.isMachineTurn()) {
             updateTurnLabel();
             return;
         }
 
         try {
-            ShotResult result = game.machineShoot();
+            ShotResult result = facade.machineShoot();
 
             saveProgress();
+            showMachineShot(result);
+            refreshGameInfo();
+            playMachineTurn();
 
-            Cell target = game.getMachine().getLastTarget();
-
-            StackPane cell = getCellPane(
-                    target.getRow(),
-                    target.getColumn(),
-                    positionGrid
-            );
-
-            if (result == ShotResult.SUNK) {
-                updateSunkShip(player, positionGrid);
-            }
-
-            if (cell != null) {
-                BoardView.showShotResult(cell, result, false);
-            }
-
-            updateRemainingShips();
+        } catch (InvalidShot | GameOver exception) {
+            actionsField.setText(exception.getMessage());
             updateTurnLabel();
+        }
+    }
 
-            if (!game.isFinished()
-                    && game.getCurrentPlayer() == game.getMachine()) {
-                playMachineTurn();
-            }
 
-        } catch (InvalidShot exception) {
-            actionsField.appendText(exception.getMessage() + "\n");
-            updateTurnLabel();
+
+    private void showMachineShot(ShotResult result) {
+        Cell target = facade.getMachineLastTarget();
+
+        StackPane cell = getCellPane(
+                target.getRow(),
+                target.getColumn(),
+                positionGrid
+        );
+
+        if (result == ShotResult.SUNK) {
+            updateSunkShip(player, positionGrid);
+        }
+
+        if (cell != null) {
+            BoardView.showShotResult(cell, result, false);
         }
     }
 
@@ -385,11 +417,9 @@ public class GameController {
     // ========== Save Game ==========
     private void saveProgress() {
         try {
-            savedGame.save(game);
+            facade.save();
         } catch (IOException exception) {
-            actionsField.appendText(
-                    "Error saving game: " + exception.getMessage() + "\n"
-            );
+            actionsField.setText("Error saving game: " + exception.getMessage());
         }
     }
 
@@ -398,7 +428,7 @@ public class GameController {
 
 
 
-    // ========== idk ==========
+    // ========== Navigation ==========
     @FXML
     public void instructions() {
         alertBox.showInstructions();
@@ -407,13 +437,15 @@ public class GameController {
 
     @FXML
     void exitGame(ActionEvent event) throws IOException {
+        if (machineTurnDelay != null) {
+            machineTurnDelay.stop();
+        }
         new NavigatorController().exitToWelcome(event);
     }
 
 
     private void showFinalView() throws IOException {
-        NavigatorController navigator = new NavigatorController();
-        navigator.showFinalView(turnLabel, game, player);
+        new NavigatorController().showFinalView(turnLabel, facade.playerWon());
     }
 
 }

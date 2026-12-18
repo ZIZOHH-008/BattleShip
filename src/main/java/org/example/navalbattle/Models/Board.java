@@ -65,6 +65,27 @@ public class Board implements Serializable {
 
 
 
+    public void validatePlacement(Ship ship) {
+        if (ship == null || !ship.isPlaced()) {
+            throw new InvalidPlace("Select a ship first.");
+        }
+
+        for (ShipComponent component : ship.getComponents()) {
+            int row = component.getRow();
+            int column = component.getColumn();
+
+            if (!isInsideBounds(row, column)) {
+                throw new InvalidPlace("The ship goes outside the board.");
+            }
+
+            if (cells[row][column].hasShip()) {
+                throw new InvalidPlace("Ships cannot overlap.");
+            }
+        }
+    }
+
+
+
     public boolean placeShip(Ship ship) {
         if (!canPlaceShip(ship)) {
             return false;

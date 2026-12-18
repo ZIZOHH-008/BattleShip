@@ -450,7 +450,7 @@ public class PositionController {
     private boolean placeSelectedShip(int row, int column) {
         clearShipPreview();
         if (selectedShip == null) {
-            positionsArea.appendText("Select a ship first.\n");
+            positionsArea.setText("Select a ship first.");
             return false;
         }
 
@@ -460,13 +460,12 @@ public class PositionController {
                 selectedShip.getOrientation()
         );
 
-        if (!board.placeShip(selectedShip)) {
+        try {
+            board.validatePlacement(selectedShip);
+            board.placeShip(selectedShip);
+        } catch (InvalidPlace exception) {
             selectedShip.unplace();
-
-            positionsArea.appendText(
-                    "Invalid position. Try another cell.\n"
-            );
-
+            positionsArea.setText(exception.getMessage());
             return false;
         }
 
@@ -478,10 +477,10 @@ public class PositionController {
         showAvailableShips();
         updateShipAmounts();
 
-        positionsArea.appendText("Ship placed successfully.\n");
+        positionsArea.setText("Ship placed successfully.");
 
         if (player.placeFleet()) {
-            positionsArea.appendText("Fleet completed.\n");
+            positionsArea.setText("Fleet completed. Press continue.");
             continueBattleButton.setDisable(false);
         }
 
@@ -497,7 +496,7 @@ public class PositionController {
     // ========== About game continuation ==========
     private void continueBattle(ActionEvent event) {
         if (!player.placeFleet()) {
-            positionsArea.appendText("Place all ships first.\n");
+            positionsArea.setText("Place all ships first.");
             return;
         }
 
@@ -505,12 +504,10 @@ public class PositionController {
         shipList.setDisable(true);
         continueBattleButton.setDisable(true);
 
-        positionsArea.appendText("Fleet ready.\n");
-
         try {
             showGameView(event);
         } catch (IOException exception) {
-            positionsArea.appendText("Could not load the game view.\n");
+            positionsArea.setText("Could not load the game view.");
             exception.printStackTrace();
         }
     }
@@ -565,10 +562,8 @@ public class PositionController {
             scene.setRoot(enemyRoot);
 
         } catch (IOException exception) {
-            exception.printStackTrace();
-            positionsArea.appendText(
-                    "Could not load enemy fleet view.\n"
-            );
+        exception.printStackTrace();
+        positionsArea.setText("Could not load enemy fleet view.");
         }
     }
 

@@ -84,6 +84,10 @@ public class Cell implements Serializable {
         return row;
     }
 
+    public CellState getState() {
+        return state;
+    }
+
 
     public int getColumn() {
         return column;

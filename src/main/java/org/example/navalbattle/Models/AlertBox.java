@@ -24,14 +24,15 @@ public class AlertBox implements IAlertBox {
     @Override
     public void showInstructions() {
         showInformationBox(
-                "Cincuentazo",
+                "Naval Battle",
                 "Game Instructions",
-                "1. On each turn, you must play a card without making the table sum exceed 50.\n\n" +
-                        "2. Cards from 2 to 8 and 10 add their face value.\n" +
-                        "3. The 9 neither adds nor subtracts.\n" +
-                        "4. J, Q, and K cards subtract 10.\n" +
-                        "5. The Ace (A) adds 1 or 10, whichever is more convenient.\n\n" +
-                        "6. After playing a card, you must draw another card from the deck to keep 4 cards in your hand."
+                "1. Drag each ship onto the position board. Press R while dragging to rotate it.\n" +
+                        "2. Ships cannot overlap or leave the board. Place all 10 ships to continue.\n" +
+                        "3. Before starting you can use the enemy fleet button to check the machine's board.\n\n" +
+                        "4. Click a cell on the main board to shoot. X is water, / is hit and S is sunk.\n" +
+                        "5. Water passes the turn to the machine. Hit or sunk lets you shoot again.\n" +
+                        "6. The first player to sink all 10 enemy ships wins.\n\n" +
+                        "7. The game saves automatically after every shot. Use Continue game to resume."
         );
     }
 }

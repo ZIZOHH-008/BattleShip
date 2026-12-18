@@ -30,7 +30,7 @@ public class SavedGame {
             return;
         }
         savedBoardFile.save(game);
-        savedPlayerFile.save(game.getPlayer());
+        savedPlayerFile.save(game.getPlayer(), game.getMachine());
     }
 
 

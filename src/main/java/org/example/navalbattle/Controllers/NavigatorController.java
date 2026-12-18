@@ -36,9 +36,7 @@ public class NavigatorController {
     }
 
 
-    public void showFinalView(Node source, Game game, Player player) throws IOException {
-        boolean playerWon = game.getWinner() == player;
-
+    public void showFinalView(Node source, boolean playerWon) throws IOException {
         Parent root = new FinalView().load(playerWon);
         source.getScene().setRoot(root);
     }
