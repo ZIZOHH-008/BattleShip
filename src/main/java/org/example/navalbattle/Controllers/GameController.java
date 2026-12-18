@@ -2,10 +2,10 @@ package org.example.navalbattle.Controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.animation.PauseTransition;
 import javafx.util.Duration;
 import javafx.event.ActionEvent;
 import org.example.navalbattle.Models.*;
+import org.example.navalbattle.Threads.TurnThread;
 import org.example.navalbattle.Views.GameView;
 
 import java.io.IOException;
@@ -17,7 +17,7 @@ public class GameController {
     @FXML private Button helpButtom;
 
     private GameView view;
-    private PauseTransition machineTurnDelay;
+    private TurnThread machineTurnThread;
     private final IAlertBox alertBox = new AlertBox();
     private boolean gameResultShown;
     private Player player;
@@ -55,12 +55,9 @@ public class GameController {
 
 
     private void prepareMachineTurn() {
-        machineTurnDelay = new PauseTransition(
-                Duration.seconds(0.7)
-        );
-
-        machineTurnDelay.setOnFinished(
-                event -> executeMachineShot()
+        machineTurnThread = new TurnThread(
+                Duration.seconds(0.7),
+                this::executeMachineShot
         );
 
         gameResultShown = false;
@@ -153,18 +150,18 @@ public class GameController {
         }
         gameResultShown = true;
 
-        PauseTransition delay = new PauseTransition(
-                Duration.seconds(3)
-        );
-        delay.setOnFinished(event -> {
-            try {
-                showFinalView();
+        TurnThread delay = new TurnThread(
+                Duration.seconds(3),
+                () -> {
+                    try {
+                        showFinalView();
 
-            } catch (IOException exception) {
-                exception.printStackTrace();
-            }
-        });
-        delay.play();
+                    } catch (IOException exception) {
+                        exception.printStackTrace();
+                    }
+                }
+        );
+        delay.start();
     }
 
 
@@ -178,7 +175,12 @@ public class GameController {
             return;
         }
         updateTurnLabel();
-        machineTurnDelay.playFromStart();
+        machineTurnThread.interrupt();
+        machineTurnThread = new TurnThread(
+                Duration.seconds(0.7),
+                this::executeMachineShot
+        );
+        machineTurnThread.start();
     }
 
 
@@ -245,8 +247,8 @@ public class GameController {
 
     @FXML
     void exitGame(ActionEvent event) throws IOException {
-        if (machineTurnDelay != null) {
-            machineTurnDelay.stop();
+        if (machineTurnThread != null) {
+            machineTurnThread.interrupt();
         }
         new NavigatorController().exitToWelcome(event);
     }
