@@ -1,4 +1,3 @@
-// ==================== CellState.java ====================
 package org.example.navalbattle.Models;
 
 public enum CellState {

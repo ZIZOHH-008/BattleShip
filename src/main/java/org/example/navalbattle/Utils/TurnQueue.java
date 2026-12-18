@@ -1,5 +1,6 @@
 package org.example.navalbattle.Utils;
 
+import org.example.navalbattle.Models.Machine;
 import org.example.navalbattle.Models.Player;
 
 import java.io.Serializable;
@@ -7,45 +8,45 @@ import java.util.Queue;
 
 
 
+import java.io.Serializable;
+import java.util.LinkedList;
+import java.util.Queue;
+
+
+
 public class TurnQueue implements Serializable {
-    private static final long serialUID = 1L;
+    private static final long serialVersionUID = 1L;
+
     private Queue<Player> turns;
 
 
-    public TurnQueue() {}
-
-
-
-    // ========== About operations ==========
-    public void addPlayer(Player player) {
-
+    public TurnQueue() {
+        turns = new LinkedList<Player>();
     }
 
 
-    public void passTurn() {
-
-    }
-
-
-    public void clear() {
-
+    public void initialize(Player player, Machine machine) {
+        turns.clear();
+        turns.add(player);
+        turns.add(machine);
     }
 
 
 
 
-    // ========== About queue info ==========
+
+    // ========== Operations ==========
+    public void nextTurn() {
+        Player currentPlayer = turns.poll();
+
+        if (currentPlayer != null) {
+            turns.add(currentPlayer);
+        }
+    }
+
+
+
     public Player getCurrentPlayer() {
-        return null;
-    }
-
-
-    public boolean isEmpty() {
-        return false;
-    }
-
-
-    public int size() {
-        return 0;
+        return turns.peek();
     }
 }
