@@ -1,5 +1,6 @@
 package org.example.navalbattle.Saved;
 
+import org.example.navalbattle.Models.Machine;
 import org.example.navalbattle.Models.Player;
 import java.io.*;
 
@@ -13,20 +14,21 @@ public class SavedPlayerFile {
 
 
 
-    public void save(Player player) throws IOException {
+    public void save(Player player, Machine machine) throws IOException {
         File directory = new File(DIRECTORY);
         directory.mkdirs();
 
-        BufferedWriter writer = new BufferedWriter(
-                new FileWriter(FILE_PATH)
-        );
+        try (BufferedWriter writer = new BufferedWriter(
+                new FileWriter(FILE_PATH))) {
 
-        writer.write(player.getNickname());
-        writer.newLine();
+            writer.write(player.getNickname());
+            writer.newLine();
 
-        writer.write(String.valueOf(player.getSunkShipsCount()));
+            writer.write(String.valueOf(machine.getSunkShipsCount()));
+            writer.newLine();
 
-        writer.close();
+            writer.write(String.valueOf(player.getSunkShipsCount()));
+        }
     }
 
 
