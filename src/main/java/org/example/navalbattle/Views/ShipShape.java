@@ -8,6 +8,8 @@ import javafx.scene.Group;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.shape.StrokeType;
 
 
 
@@ -50,6 +52,7 @@ public class ShipShape extends Group {
         Rectangle body = new Rectangle(width, height);
         body.setFill(SHIP_COLOR);
         body.setStroke(BORDER_COLOR);
+        body.setStrokeType(StrokeType.INSIDE);
         body.setStrokeWidth(2);
         body.setArcWidth(25);
         body.setArcHeight(25);
@@ -69,20 +72,21 @@ public class ShipShape extends Group {
                 double x = i * cellSize;
 
                 division = new Line(
-                        x, 0,
-                        x, cellSize
+                        x, 1,
+                        x, cellSize - 1
                 );
             } else {
                 double y = i * cellSize;
 
                 division = new Line(
-                        0, y,
-                        cellSize, y
+                        1, y,
+                        cellSize - 1, y
                 );
             }
 
             division.setStroke(BORDER_COLOR);
             division.setStrokeWidth(1.5);
+            division.setStrokeLineCap(StrokeLineCap.BUTT);
 
             getChildren().add(division);
         }
