@@ -16,11 +16,12 @@ import org.example.navalbattle.Models.ShotResult;
 
 
 public class BoardView {
+    public static final int CELL_SIZE = 46;
 
     public static void createBoard(GridPane grid) {
         int boardSize = 10;
-        double cellSize = 46;
 
+        grid.getChildren().clear();
         grid.setAlignment(Pos.CENTER);
         grid.setHgap(1);
         grid.setVgap(1);
@@ -31,9 +32,9 @@ public class BoardView {
 
                 StackPane cell = new StackPane();
 
-                cell.setPrefSize(cellSize, cellSize);
-                cell.setMinSize(cellSize, cellSize);
-                cell.setMaxSize(cellSize, cellSize);
+                cell.setPrefSize(CELL_SIZE, CELL_SIZE);
+                cell.setMinSize(CELL_SIZE, CELL_SIZE);
+                cell.setMaxSize(CELL_SIZE, CELL_SIZE);
 
                 cell.setStyle(
                         "-fx-background-color: #dbeafe;" +
