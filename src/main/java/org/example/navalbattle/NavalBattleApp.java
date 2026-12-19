@@ -7,16 +7,8 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Clase NavalBattleApp.
- */
 public class NavalBattleApp extends Application {
     @Override
-    /**
-     * Start.
-     * @param stage valor de stage
-     * @throws IOException si ocurre un error de ioexception
-     */
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(NavalBattleApp.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);

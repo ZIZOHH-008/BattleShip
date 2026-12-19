@@ -1,6 +1,3 @@
-/**
- * Módulo de la aplicación NavalBattle.
- */
 module org.example.navalbattle {
     requires javafx.controls;
     requires javafx.fxml;
