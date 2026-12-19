@@ -5,8 +5,6 @@ import javafx.geometry.Point2D;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 import org.example.navalbattle.Controllers.PositionController;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -27,7 +25,7 @@ public class PositionView {
     private Board board;
     private Parent root;
 
-    private static final int CELL_SIZE = 43;
+    private static final int CELL_SIZE = BoardView.CELL_SIZE;
     private ShipShape previewShape;
 
 
@@ -48,8 +46,6 @@ public class PositionView {
 
         controller.setPositionView(this);
         controller.setPlayer(player);
-
-        BoardView.createBoard(positionGrid);
 
         return root;
     }
@@ -79,28 +75,7 @@ public class PositionView {
 
     // ========= Draw ==========
     public void drawBoard() {
-        positionGrid.getChildren().clear();
-
-        for (int row = 0; row < board.getSize(); row++) {
-            for (int column = 0; column < board.getSize(); column++) {
-
-                StackPane cell = new StackPane();
-
-                Rectangle background = new Rectangle(
-                        CELL_SIZE,
-                        CELL_SIZE
-                );
-
-                background.setMouseTransparent(true);
-                background.setFill(Color.LIGHTBLUE);
-                background.setStroke(Color.BLACK);
-
-                cell.getChildren().add(background);
-                cell.setPickOnBounds(true);
-
-                positionGrid.add(cell, column, row);
-            }
-        }
+        BoardView.createBoard(positionGrid);
     }
 
 

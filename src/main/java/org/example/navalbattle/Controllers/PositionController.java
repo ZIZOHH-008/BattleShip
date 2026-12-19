@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.input.*;
 import javafx.scene.layout.Pane;
 import org.example.navalbattle.Models.*;
+import org.example.navalbattle.Views.BoardView;
 import org.example.navalbattle.Views.PositionView;
 import org.example.navalbattle.Views.ShipShape;
 import javafx.geometry.Point2D;
@@ -57,7 +58,7 @@ public class PositionController {
     @FXML private Button EnemyFleetButton;
     private Machine machine;
 
-    private static final int CELL_SIZE = 43;
+    private static final int CELL_SIZE = BoardView.CELL_SIZE;
 
     private IAlertBox alertBox = new AlertBox();
 
