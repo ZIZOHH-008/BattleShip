@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
-    <artifactId>NavalBattle</artifactId>
+    <artifactId>BattleShip</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>NavalBattle</name>
 

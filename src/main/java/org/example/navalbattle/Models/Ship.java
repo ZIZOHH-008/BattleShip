@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 
 public class Ship implements Serializable {
-    private static final long serialUID = 1L;
+    private static final long serialVersionUID = 1L;
 
     private String name;
     private int size;
@@ -77,21 +77,6 @@ public class Ship implements Serializable {
         }
         return true;
     }
-
-
-    public int countHitComponents() {
-        int hitCount = 0;
-
-        for (int i = 0; i < components.size(); i++) {
-            ShipComponent component = components.get(i);
-            if (component.isHit()) {
-                hitCount = hitCount + 1;
-            }
-        }
-        return hitCount;
-    }
-
-
 
 
     // ========== About components ==========
