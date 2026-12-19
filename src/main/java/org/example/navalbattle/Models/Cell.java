@@ -4,6 +4,9 @@ import java.io.Serializable;
 
 
 
+/**
+ * Clase Cell.
+ */
 public class Cell implements Serializable {
     private static final long serialUID = 1L;
 
@@ -13,6 +16,11 @@ public class Cell implements Serializable {
     private ShipComponent shipComponent;
 
 
+    /**
+     * Constructor de la clase.
+     * @param row valor de row
+     * @param column valor de column
+     */
     public Cell(int row, int column) {
         this.row = row;
         this.column = column;
@@ -24,6 +32,10 @@ public class Cell implements Serializable {
 
 
     // ========== About shots ==========
+    /**
+     * Receive shot.
+     * @return valor resultante
+     */
     public ShotResult receiveShot() {
         if (shipComponent == null) {
             state = CellState.WATER;
@@ -44,11 +56,19 @@ public class Cell implements Serializable {
 
 
 
+    /**
+     * Indica si shot.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean isShot() {
         return state.isShot();
     }
 
     // ========== About ship ==========
+    /**
+     * Attach ship component.
+     * @param shipComponent valor de shipComponent
+     */
     public void attachShipComponent(ShipComponent shipComponent) {
         this.shipComponent = shipComponent;
         this.state = CellState.SHIP;
@@ -56,6 +76,9 @@ public class Cell implements Serializable {
 
 
 
+    /**
+     * Detach ship component.
+     */
     public void detachShipComponent() {
         this.shipComponent = null;
         this.state = CellState.EMPTY;
@@ -63,6 +86,10 @@ public class Cell implements Serializable {
 
 
 
+    /**
+     * Has ship.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean hasShip() {
         return shipComponent != null;
     }
@@ -71,26 +98,46 @@ public class Cell implements Serializable {
 
 
     // ========== About cell info ==========
+    /**
+     * Retorna row.
+     * @return valor resultante
+     */
     public int getRow() {
         return row;
     }
 
 
+    /**
+     * Retorna column.
+     * @return valor resultante
+     */
     public int getColumn() {
         return column;
     }
 
 
+    /**
+     * Retorna state.
+     * @return valor resultante
+     */
     public CellState getState() {
         return state;
     }
 
 
+    /**
+     * Asigna state.
+     * @param state valor de state
+     */
     public void setState(CellState state) {
         this.state = state;
     }
 
 
+    /**
+     * Retorna ship component.
+     * @return valor resultante
+     */
     public ShipComponent getShipComponent() {
         return shipComponent;
     }

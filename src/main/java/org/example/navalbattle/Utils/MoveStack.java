@@ -7,6 +7,9 @@ import java.util.Stack;
 
 
 
+/**
+ * Clase MoveStack.
+ */
 public class MoveStack implements Serializable {
     private static final long serialUID = 1L;
 
@@ -14,16 +17,27 @@ public class MoveStack implements Serializable {
 
 
 
+    /**
+     * Move stack.
+     */
     public MoveStack() {}
 
 
 
     // ========== About operations ==========
+    /**
+     * Push.
+     * @param cell valor de cell
+     */
     public void push(Cell cell) {
 
     }
 
 
+    /**
+     * Pop.
+     * @return valor resultante
+     */
     public Cell pop() {
         return null;
     }
@@ -33,6 +47,9 @@ public class MoveStack implements Serializable {
     }
 
 
+    /**
+     * Clear.
+     */
     public void clear() {
 
     }
@@ -40,11 +57,19 @@ public class MoveStack implements Serializable {
 
 
     // ========== About stack info ==========
+    /**
+     * Indica si empty.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean isEmpty() {
         return false;
     }
 
 
+    /**
+     * Size.
+     * @return valor resultante
+     */
     public int size() {
         return 0;
     }
