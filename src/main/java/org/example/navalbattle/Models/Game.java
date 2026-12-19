@@ -4,6 +4,9 @@ import org.example.navalbattle.Utils.TurnQueue;
 
 import java.io.Serializable;
 
+/**
+ * Clase Game.
+ */
 public class Game implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -20,6 +23,11 @@ public class Game implements Serializable {
 
 
 
+    /**
+     * Constructor de la clase.
+     * @param player parámetro player
+     * @param machine parámetro machine
+     */
     public Game(Player player, Machine machine) {
 
         if (player == null || machine == null) {
@@ -46,6 +54,14 @@ public class Game implements Serializable {
 
 
     // ========== About game flow ==========
+    /**
+     * Player shoot.
+     * @param row parámetro row
+     * @param column parámetro column
+     * @return resultado de la operación
+     * @throws InvalidShot si ocurre un error durante la operación
+     * @throws GameOver si ocurre un error durante la operación
+     */
     public ShotResult playerShoot(int row, int column) throws InvalidShot, GameOver {
         if (finished) {
             throw new GameOver("The game has already finished.");
@@ -78,6 +94,12 @@ public class Game implements Serializable {
 
 
 
+    /**
+     * Machine shoot.
+     * @return resultado de la operación
+     * @throws InvalidShot si ocurre un error durante la operación
+     * @throws GameOver si ocurre un error durante la operación
+     */
     public ShotResult machineShoot() throws InvalidShot, GameOver {
 
         if (finished) {
@@ -105,6 +127,11 @@ public class Game implements Serializable {
 
 
 
+    /**
+     * Check winner.
+     * @param target parámetro target
+     * @param shooter parámetro shooter
+     */
     private void checkWinner(Player target, Player shooter) {
 
         if (target.getSunkShipsCount() == TOTAL_SHIPS) {
@@ -119,31 +146,56 @@ public class Game implements Serializable {
 
 
     // ========== About game info ==========
+    /**
+     * Obtiene player.
+     * @return resultado de la operación
+     */
     public Player getPlayer() {
         return player;
     }
 
 
+    /**
+     * Obtiene machine.
+     * @return resultado de la operación
+     */
     public Machine getMachine() {
         return machine;
     }
 
 
+    /**
+     * Obtiene current player.
+     * @return resultado de la operación
+     */
     public Player getCurrentPlayer() {
         return turnQueue.getCurrentPlayer();
     }
 
 
+    /**
+     * Indica si finished.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean isFinished() {
         return finished;
     }
 
 
+    /**
+     * Obtiene winner.
+     * @return resultado de la operación
+     */
     public Player getWinner() {
         return winner;
     }
 
 
+    /**
+     * Obtiene sunk ship.
+     * @param target parámetro target
+     * @return resultado de la operación
+     */
     public Ship getSunkShip(Player target) {
         for (Ship ship : target.getPositionBoard().getShips()) {
             if (ship.isSunk()) {

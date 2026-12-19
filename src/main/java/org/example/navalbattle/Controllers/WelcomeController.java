@@ -17,6 +17,9 @@ import java.io.IOException;
 
 
 
+/**
+ * Clase WelcomeController.
+ */
 public class WelcomeController {
     @FXML private Button continueGameButton;
     @FXML private Button instructionsButton;
@@ -28,12 +31,20 @@ public class WelcomeController {
 
 
     @FXML
+    /**
+     * Initialize.
+     */
     public void initialize() {
         continueGameButton.setDisable(!savedGame.hasSavedGame());
     }
 
 
     @FXML
+    /**
+     * New game.
+     * @param event parámetro event
+     * @throws IOException si ocurre un error durante la operación
+     */
     void newGame(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
 
@@ -49,6 +60,11 @@ public class WelcomeController {
 
 
     @FXML
+    /**
+     * Continue game.
+     * @param event parámetro event
+     * @throws IOException si ocurre un error durante la operación
+     */
     void continueGame(ActionEvent event) throws IOException {
         try {
             Game game = savedGame.load();
@@ -72,6 +88,9 @@ public class WelcomeController {
 
 
     @FXML
+    /**
+     * Instructions.
+     */
     public void instructions() {
         alertBox.showInstructions();
     }

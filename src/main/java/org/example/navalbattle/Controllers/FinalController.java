@@ -12,12 +12,19 @@ import java.io.IOException;
 
 
 
+/**
+ * Clase FinalController.
+ */
 public class FinalController {
     @FXML private Button mainMenuButton;
     @FXML private Label messageLabel;
     @FXML private ImageView winnerImage;
 
 
+    /**
+     * Establece winner.
+     * @param playerWon parámetro playerWon
+     */
     public void setWinner(boolean playerWon) {
         if (playerWon) {
             messageLabel.setText("You won!");
@@ -36,6 +43,11 @@ public class FinalController {
 
 
     @FXML
+    /**
+     * Exit game.
+     * @param event parámetro event
+     * @throws IOException si ocurre un error durante la operación
+     */
     void exitGame(ActionEvent event) throws IOException {
         new NavigatorController().exitToWelcome(event);
     }

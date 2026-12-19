@@ -12,6 +12,9 @@ import java.io.IOException;
 
 
 
+/**
+ * Clase GameController.
+ */
 public class GameController {
     @FXML private Button exitButton;
     @FXML private Button helpButtom;
@@ -24,11 +27,19 @@ public class GameController {
     private GameFacade facade;
 
 
+    /**
+     * Establece view.
+     * @param view parámetro view
+     */
     public void setView(GameView view) {
         this.view = view;
     }
 
 
+    /**
+     * Establece player.
+     * @param player parámetro player
+     */
     public void setPlayer(Player player) {
         this.player = player;
 
@@ -37,6 +48,10 @@ public class GameController {
 
 
 
+    /**
+     * Establece game.
+     * @param game parámetro game
+     */
     public void setGame(Game game) {
         this.facade = new GameFacade(game);
         this.player = facade.getPlayer();
@@ -54,6 +69,9 @@ public class GameController {
 
 
 
+    /**
+     * Prepare machine turn.
+     */
     private void prepareMachineTurn() {
         machineTurnThread = new TurnThread(
                 Duration.seconds(0.7),
@@ -66,6 +84,9 @@ public class GameController {
 
 
 
+    /**
+     * Draw boards.
+     */
     private void drawBoards() {
         view.drawPlayerFleet(player);
         view.restoreBoards(
@@ -79,6 +100,9 @@ public class GameController {
 
 
 
+    /**
+     * Refresh game info.
+     */
     private void refreshGameInfo() {
         updateRemainingShips();
         updateTurnLabel();
@@ -90,6 +114,11 @@ public class GameController {
 
 
     // ========== Player actions ==========
+    /**
+     * Handle shot.
+     * @param row parámetro row
+     * @param column parámetro column
+     */
     private void handleShot(int row, int column) {
         try {
             ShotResult result = facade.playerShoot(row, column);
@@ -112,6 +141,9 @@ public class GameController {
 
 
     // ========== Information ==========
+    /**
+     * Update remaining ships.
+     */
     private void updateRemainingShips() {
         if (facade == null) {
             return;
@@ -125,6 +157,9 @@ public class GameController {
 
 
 
+    /**
+     * Update turn label.
+     */
     private void updateTurnLabel() {
         if (facade.isFinished()) {
             view.updateTurnLabel("End");
@@ -144,6 +179,9 @@ public class GameController {
 
 
 
+    /**
+     * Schedule final view.
+     */
     private void scheduleFinalView() {
         if (gameResultShown) {
             return;
@@ -169,6 +207,9 @@ public class GameController {
 
 
     // ========== Machine turn ==========
+    /**
+     * Play machine turn.
+     */
     private void playMachineTurn() {
         if (facade.isFinished() || !facade.isMachineTurn()) {
             updateTurnLabel();
@@ -185,6 +226,9 @@ public class GameController {
 
 
 
+    /**
+     * Execute machine shot.
+     */
     private void executeMachineShot() {
         if (facade.isFinished() || !facade.isMachineTurn()) {
             updateTurnLabel();
@@ -205,6 +249,10 @@ public class GameController {
 
 
 
+    /**
+     * Show machine shot.
+     * @param result parámetro result
+     */
     private void showMachineShot(ShotResult result) {
         Cell target = facade.getMachineLastTarget();
         if (result == ShotResult.SUNK) {
@@ -224,6 +272,9 @@ public class GameController {
 
 
     // ========== Save game ==========
+    /**
+     * Save progress.
+     */
     private void saveProgress() {
         try {
             facade.save();
@@ -239,6 +290,9 @@ public class GameController {
 
     // ========== idk ==========
     @FXML
+    /**
+     * Instructions.
+     */
     public void instructions() {
         alertBox.showInstructions();
     }
@@ -246,6 +300,11 @@ public class GameController {
 
 
     @FXML
+    /**
+     * Exit game.
+     * @param event parámetro event
+     * @throws IOException si ocurre un error durante la operación
+     */
     void exitGame(ActionEvent event) throws IOException {
         if (machineTurnThread != null) {
             machineTurnThread.interrupt();
@@ -255,6 +314,10 @@ public class GameController {
 
 
 
+    /**
+     * Show final view.
+     * @throws IOException si ocurre un error durante la operación
+     */
     private void showFinalView() throws IOException {
         new NavigatorController().showFinalView(
                 view.getTurnLabel(),

@@ -6,6 +6,9 @@ import java.util.ArrayList;
 
 
 
+/**
+ * Clase Board.
+ */
 public class Board implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -14,6 +17,10 @@ public class Board implements Serializable {
     private ArrayList<Ship> ships;
 
 
+    /**
+     * Constructor de la clase.
+     * @param size parámetro size
+     */
     public Board(int size) {
         this.size = size;
         this.cells = new Cell[size][size];
@@ -23,6 +30,9 @@ public class Board implements Serializable {
     }
 
 
+    /**
+     * Initialize cells.
+     */
     private void initializeCells() {
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
@@ -36,6 +46,11 @@ public class Board implements Serializable {
 
 
     // ========== About ship placement ==========
+    /**
+     * Can place ship.
+     * @param ship parámetro ship
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean canPlaceShip(Ship ship) {
         if (ship == null || !ship.isPlaced()) {
             return false;
@@ -65,6 +80,10 @@ public class Board implements Serializable {
 
 
 
+    /**
+     * Validate placement.
+     * @param ship parámetro ship
+     */
     public void validatePlacement(Ship ship) {
         if (ship == null || !ship.isPlaced()) {
             throw new InvalidPlace("Select a ship first.");
@@ -86,6 +105,11 @@ public class Board implements Serializable {
 
 
 
+    /**
+     * Place ship.
+     * @param ship parámetro ship
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean placeShip(Ship ship) {
         if (!canPlaceShip(ship)) {
             return false;
@@ -106,6 +130,10 @@ public class Board implements Serializable {
 
 
 
+    /**
+     * Remove ship.
+     * @param ship parámetro ship
+     */
     public void removeShip(Ship ship) {
         if (ship == null || !ships.contains(ship)) {
             return;
@@ -133,6 +161,9 @@ public class Board implements Serializable {
 
 
 
+    /**
+     * Clear board.
+     */
     public void clearBoard() {
         for (int row = 0; row < size; row++) {
             for (int column = 0; column < size; column++) {
@@ -150,12 +181,24 @@ public class Board implements Serializable {
 
 
     // ========== About board information ==========
+    /**
+     * Indica si inside bounds.
+     * @param row parámetro row
+     * @param column parámetro column
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean isInsideBounds(int row, int column) {
         return row >= 0 && row < size
                 && column >= 0 && column < size;
     }
 
 
+    /**
+     * Obtiene cell.
+     * @param row parámetro row
+     * @param column parámetro column
+     * @return resultado de la operación
+     */
     public Cell getCell(int row, int column) {
         if (!isInsideBounds(row, column)) {
             return null;
@@ -165,11 +208,19 @@ public class Board implements Serializable {
     }
 
 
+    /**
+     * Obtiene ships.
+     * @return resultado de la operación
+     */
     public ArrayList<Ship> getShips() {
         return ships;
     }
 
 
+    /**
+     * Obtiene size.
+     * @return valor numérico resultante
+     */
     public int getSize() {
         return size;
     }

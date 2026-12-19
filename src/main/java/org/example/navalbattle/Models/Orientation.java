@@ -2,6 +2,9 @@ package org.example.navalbattle.Models;
 
 
 
+/**
+ * Enumeración Orientation.
+ */
 public enum Orientation {
     // enum variables
     HORIZONTAL,
@@ -9,6 +12,10 @@ public enum Orientation {
 
 
 
+    /**
+     * Opposite.
+     * @return resultado de la operación
+     */
     public Orientation opposite() {
         if (this == HORIZONTAL) {
             return VERTICAL;
@@ -17,6 +24,10 @@ public enum Orientation {
     }
 
 
+    /**
+     * Obtiene row step.
+     * @return valor numérico resultante
+     */
     public int getRowStep() {
         if (this == VERTICAL) {
             return 1;
@@ -25,6 +36,10 @@ public enum Orientation {
     }
 
 
+    /**
+     * Obtiene column step.
+     * @return valor numérico resultante
+     */
     public int getColumnStep() {
         if (this == HORIZONTAL) {
             return 1;

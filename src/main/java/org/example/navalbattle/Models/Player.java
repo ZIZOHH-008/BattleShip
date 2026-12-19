@@ -4,6 +4,9 @@ import java.io.Serializable;
 
 
 
+/**
+ * Clase Player.
+ */
 public class Player implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -13,6 +16,10 @@ public class Player implements Serializable {
 
 
 
+    /**
+     * Constructor de la clase.
+     * @param nickname parámetro nickname
+     */
     public Player(String nickname) {
         this.nickname = nickname;
         this.positionBoard = new Board(10);
@@ -23,6 +30,10 @@ public class Player implements Serializable {
 
 
     // ========== About fleet ==========
+    /**
+     * Place fleet.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean placeFleet() {
         return positionBoard.getShips().size() == 10;
     }
@@ -31,10 +42,17 @@ public class Player implements Serializable {
 
 
     // ========== About game state ==========
+    /**
+     * Obtiene sunk ships count.
+     * @return valor numérico resultante
+     */
     public int getSunkShipsCount() {
         return sunkShipsCount;
     }
 
+    /**
+     * Increment sunk ships count.
+     */
     public void incrementSunkShipsCount() {
         sunkShipsCount++;
     }
@@ -43,10 +61,18 @@ public class Player implements Serializable {
 
 
     // ========== About player information ==========
+    /**
+     * Obtiene nickname.
+     * @return cadena resultante
+     */
     public String getNickname() {
         return nickname;
     }
 
+    /**
+     * Obtiene position board.
+     * @return resultado de la operación
+     */
     public Board getPositionBoard() {
         return positionBoard;
     }

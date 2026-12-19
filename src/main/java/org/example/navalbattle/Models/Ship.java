@@ -5,6 +5,9 @@ import java.util.ArrayList;
 
 
 
+/**
+ * Clase Ship.
+ */
 public class Ship implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -18,6 +21,11 @@ public class Ship implements Serializable {
 
 
 
+    /**
+     * Constructor de la clase.
+     * @param name parámetro name
+     * @param size parámetro size
+     */
     public Ship(String name, int size) {
         this.name = name;
         this.size = size;
@@ -31,6 +39,12 @@ public class Ship implements Serializable {
 
 
     // ========== About ship's place ==========
+    /**
+     * Place.
+     * @param startRow parámetro startRow
+     * @param startColumn parámetro startColumn
+     * @param orientation parámetro orientation
+     */
     public void place(int startRow, int startColumn, Orientation orientation) {
         this.startRow = startRow;
         this.startColumn = startColumn;
@@ -40,6 +54,9 @@ public class Ship implements Serializable {
     }
 
 
+    /**
+     * Unplace.
+     */
     public void unplace() {
         this.components.clear();
         this.startRow = -1;
@@ -48,6 +65,9 @@ public class Ship implements Serializable {
     }
 
 
+    /**
+     * Rotate.
+     */
     public void rotate() {
         if (placed) {
             return;
@@ -56,6 +76,10 @@ public class Ship implements Serializable {
     }
 
 
+    /**
+     * Indica si placed.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean isPlaced() {
         return placed;
     }
@@ -64,6 +88,10 @@ public class Ship implements Serializable {
 
 
     // ========== About state ==========
+    /**
+     * Indica si sunk.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean isSunk() {
         if (components.isEmpty()) {
             return false;
@@ -80,6 +108,9 @@ public class Ship implements Serializable {
 
 
     // ========== About components ==========
+    /**
+     * Build components.
+     */
     private void buildComponents() {
         components.clear();
 
@@ -95,26 +126,50 @@ public class Ship implements Serializable {
 
 
     // ========== About ship info ==========
+    /**
+     * Obtiene name.
+     * @return cadena resultante
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Obtiene size.
+     * @return valor numérico resultante
+     */
     public int getSize() {
         return size;
     }
 
+    /**
+     * Obtiene orientation.
+     * @return resultado de la operación
+     */
     public Orientation getOrientation() {
         return orientation;
     }
 
+    /**
+     * Obtiene start row.
+     * @return valor numérico resultante
+     */
     public int getStartRow() {
         return startRow;
     }
 
+    /**
+     * Obtiene start column.
+     * @return valor numérico resultante
+     */
     public int getStartColumn() {
         return startColumn;
     }
 
+    /**
+     * Obtiene components.
+     * @return resultado de la operación
+     */
     public ArrayList<ShipComponent> getComponents() {
         return components;
     }

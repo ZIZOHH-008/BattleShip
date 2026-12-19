@@ -5,6 +5,9 @@ import java.util.Random;
 
 
 
+/**
+ * Clase Machine.
+ */
 public class Machine extends Player {
     private static final long serialVersionUID = 1L;
     private ArrayList<Cell> availableTargets;
@@ -14,6 +17,9 @@ public class Machine extends Player {
 
 
 
+    /**
+     * Constructor de la clase.
+     */
     public Machine() {
         super("Bot");
 
@@ -26,12 +32,19 @@ public class Machine extends Player {
 
 
     // ======= About fleets ========
+    /**
+     * Create fleet.
+     * @return resultado de la operación
+     */
     private ArrayList<Ship> createFleet() {
         ShipFactory shipFactory = new ShipFactory();
         return shipFactory.createFleet();
     }
 
 
+    /**
+     * Place random fleet.
+     */
     public void placeRandomFleet() {
         ArrayList<Ship> fleet = createFleet();
         Board board = getPositionBoard();
@@ -67,6 +80,10 @@ public class Machine extends Player {
 
 
     // ======= About fleets ========
+    /**
+     * Shoot.
+     * @return resultado de la operación
+     */
     public ShotResult shoot() {
         Cell target = shootStrategy.selectTarget(availableTargets);
 
@@ -85,6 +102,10 @@ public class Machine extends Player {
 
 
 
+    /**
+     * Establece shoot strategy.
+     * @param shootStrategy parámetro shootStrategy
+     */
     public void setShootStrategy(IShootStrategy shootStrategy) {
         if (shootStrategy == null) {
             throw new IllegalArgumentException("Strategy cannot be null.");
@@ -95,6 +116,10 @@ public class Machine extends Player {
 
 
 
+    /**
+     * Initialize targets.
+     * @param targetBoard parámetro targetBoard
+     */
     public void initializeTargets(Board targetBoard) {
         availableTargets.clear();
 
@@ -106,6 +131,10 @@ public class Machine extends Player {
     }
 
 
+    /**
+     * Obtiene last target.
+     * @return resultado de la operación
+     */
     public Cell getLastTarget() {
         return lastTarget;
     }

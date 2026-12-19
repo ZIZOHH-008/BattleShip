@@ -14,17 +14,28 @@ import java.util.Queue;
 
 
 
+/**
+ * Clase TurnQueue.
+ */
 public class TurnQueue implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private Queue<Player> turns;
 
 
+    /**
+     * Turn queue.
+     */
     public TurnQueue() {
         turns = new LinkedList<Player>();
     }
 
 
+    /**
+     * Initialize.
+     * @param player parámetro player
+     * @param machine parámetro machine
+     */
     public void initialize(Player player, Machine machine) {
         turns.clear();
         turns.add(player);
@@ -36,6 +47,9 @@ public class TurnQueue implements Serializable {
 
 
     // ========== Operations ==========
+    /**
+     * Next turn.
+     */
     public void nextTurn() {
         Player currentPlayer = turns.poll();
 
@@ -46,6 +60,10 @@ public class TurnQueue implements Serializable {
 
 
 
+    /**
+     * Obtiene current player.
+     * @return resultado de la operación
+     */
     public Player getCurrentPlayer() {
         return turns.peek();
     }

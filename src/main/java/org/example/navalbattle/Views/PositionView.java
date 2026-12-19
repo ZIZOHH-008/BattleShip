@@ -19,6 +19,9 @@ import java.io.IOException;
 
 
 
+/**
+ * Clase PositionView.
+ */
 public class PositionView {
     private GridPane positionGrid;
     private Player player;
@@ -31,6 +34,11 @@ public class PositionView {
 
 
 
+    /**
+     * Load.
+     * @return resultado de la operación
+     * @throws IOException si ocurre un error durante la operación
+     */
     public Parent load() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/org/example/navalbattle/PositionView.fxml")
@@ -52,18 +60,30 @@ public class PositionView {
 
 
 
+    /**
+     * Obtiene root.
+     * @return resultado de la operación
+     */
     public Parent getRoot() {
         return root;
     }
 
 
 
+    /**
+     * Position view.
+     * @param player parámetro player
+     */
     public PositionView(Player player) {
         this.player = player;
     }
 
 
 
+    /**
+     * Establece player.
+     * @param player parámetro player
+     */
     public void setPlayer(Player player) {
         this.player = player;
         this.board = player.getPositionBoard();
@@ -74,6 +94,9 @@ public class PositionView {
 
 
     // ========= Draw ==========
+    /**
+     * Draw board.
+     */
     public void drawBoard() {
         BoardView.createBoard(positionGrid);
     }
@@ -81,6 +104,10 @@ public class PositionView {
 
 
 
+    /**
+     * Draw ship.
+     * @param ship parámetro ship
+     */
     public void drawShip(Ship ship) {
         ShipShape shipShape = new ShipShape(ship, CELL_SIZE);
 
@@ -110,6 +137,13 @@ public class PositionView {
 
 
     // ========= idk ==========
+    /**
+     * Update dragged ship position.
+     * @param draggedShipShape parámetro draggedShipShape
+     * @param dragLayer parámetro dragLayer
+     * @param sceneX parámetro sceneX
+     * @param sceneY parámetro sceneY
+     */
     public void updateDraggedShipPosition(
             ShipShape draggedShipShape,
             Pane dragLayer,
@@ -125,6 +159,12 @@ public class PositionView {
 
 
 
+    /**
+     * Show ship type.
+     * @param pane parámetro pane
+     * @param availableShip parámetro availableShip
+     * @param dragHandler parámetro dragHandler
+     */
     public void showShipType(
             StackPane pane,
             Ship availableShip,
@@ -151,6 +191,12 @@ public class PositionView {
 
 
 
+    /**
+     * Show ship preview.
+     * @param ship parámetro ship
+     * @param row parámetro row
+     * @param column parámetro column
+     */
     public void showShipPreview(Ship ship, int row, int column) {
         previewShape = new ShipShape(ship, CELL_SIZE);
 
@@ -169,6 +215,9 @@ public class PositionView {
 
 
 
+    /**
+     * Remove ship preview.
+     */
     public void removeShipPreview() {
         if (previewShape != null) {
             positionGrid.getChildren().remove(previewShape);

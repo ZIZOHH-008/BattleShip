@@ -7,12 +7,18 @@ import java.io.IOException;
 
 
 
+/**
+ * Clase SavedGame.
+ */
 public class SavedGame {
     private SavedBoardFile savedBoardFile;
     private SavedPlayerFile savedPlayerFile;
 
 
 
+    /**
+     * Saved game.
+     */
     public SavedGame() {
         savedBoardFile = new SavedBoardFile();
         savedPlayerFile = new SavedPlayerFile();
@@ -20,6 +26,11 @@ public class SavedGame {
 
 
 
+    /**
+     * Save.
+     * @param game parámetro game
+     * @throws IOException si ocurre un error durante la operación
+     */
     public void save(Game game) throws IOException {
         if (game == null) {
             return;
@@ -36,6 +47,10 @@ public class SavedGame {
 
 
 
+    /**
+     * Indica si tiene saved game.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean hasSavedGame() {
         return savedBoardFile.exists() && savedPlayerFile.exists();
     }
@@ -43,6 +58,12 @@ public class SavedGame {
 
 
 
+    /**
+     * Load.
+     * @return resultado de la operación
+     * @throws IOException si ocurre un error durante la operación
+     * @throws ClassNotFoundException si ocurre un error durante la operación
+     */
     public Game load() throws IOException, ClassNotFoundException {
         if (!hasSavedGame()) {
             return null;
@@ -60,6 +81,9 @@ public class SavedGame {
 
 
 
+    /**
+     * Delete saved game.
+     */
     public void deleteSavedGame() {
         savedBoardFile.delete();
         savedPlayerFile.delete();

@@ -16,6 +16,9 @@ import java.util.function.BiConsumer;
 
 
 
+/**
+ * Clase GameView.
+ */
 public class GameView {
     private GridPane mainGrid;
     private GridPane positionGrid;
@@ -32,6 +35,11 @@ public class GameView {
 
 
 
+    /**
+     * Load.
+     * @return resultado de la operación
+     * @throws IOException si ocurre un error durante la operación
+     */
     public Parent load() throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource(
@@ -60,11 +68,19 @@ public class GameView {
 
 
 
+    /**
+     * Establece player.
+     * @param player parámetro player
+     */
     public void setPlayer(Player player) {
         drawPlayerFleet(player);
         updateRemainingShips(0, player.getPositionBoard().getShips().size());
     }
 
+    /**
+     * Establece game.
+     * @param game parámetro game
+     */
     public void setGame(Game game) {
         gameController.setGame(game);
     }
@@ -74,6 +90,10 @@ public class GameView {
 
 
     // ========== visualization ==========
+    /**
+     * Draw player fleet.
+     * @param player parámetro player
+     */
     public void drawPlayerFleet(Player player) {
         Board board = player.getPositionBoard();
 
@@ -92,6 +112,11 @@ public class GameView {
 
                 if (cell != null) {
                     cell.setStyle(
+                            /**
+                             * Obtiene ship cell style.
+                             * @param ship parámetro ship
+                             * @param componentIndex parámetro componentIndex
+                             */
                             getShipCellStyle(ship, componentIndex)
                     );
                 }
@@ -102,6 +127,12 @@ public class GameView {
 
 
 
+    /**
+     * Obtiene ship cell style.
+     * @param ship parámetro ship
+     * @param componentIndex parámetro componentIndex
+     * @return cadena resultante
+     */
     private String getShipCellStyle(Ship ship, int componentIndex) {
         int shipSize = ship.getSize();
         int radius = SHIP_CORNER_RADIUS;
@@ -142,6 +173,13 @@ public class GameView {
 
 
 
+    /**
+     * Show shot result.
+     * @param row parámetro row
+     * @param column parámetro column
+     * @param result parámetro result
+     * @param mainBoard parámetro mainBoard
+     */
     public void showShotResult(int row, int column,
                                ShotResult result, boolean mainBoard) {
         GridPane grid = mainBoard ? mainGrid : positionGrid;
@@ -153,6 +191,11 @@ public class GameView {
 
 
 
+    /**
+     * Update sunk ship.
+     * @param target parámetro target
+     * @param mainBoard parámetro mainBoard
+     */
     public void updateSunkShip(Player target, boolean mainBoard) {
         GridPane grid = mainBoard ? mainGrid : positionGrid;
 
@@ -183,6 +226,13 @@ public class GameView {
 
 
     // ========== Restore boards ==========
+    /**
+     * Restore boards.
+     * @param playerBoard parámetro playerBoard
+     * @param machineBoard parámetro machineBoard
+     * @param player parámetro player
+     * @param machine parámetro machine
+     */
     public void restoreBoards(Board playerBoard, Board machineBoard,
                               Player player, Player machine) {
         restoreBoard(playerBoard, positionGrid, false);
@@ -194,6 +244,12 @@ public class GameView {
 
 
 
+    /**
+     * Restore board.
+     * @param board parámetro board
+     * @param grid parámetro grid
+     * @param mainBoard parámetro mainBoard
+     */
     private void restoreBoard(Board board, GridPane grid,
                               boolean mainBoard) {
         for (int row = 0; row < board.getSize(); row++) {
@@ -234,6 +290,10 @@ public class GameView {
 
 
     // ========== Board ==========
+    /**
+     * Configure main board clicks.
+     * @param shotHandler parámetro shotHandler
+     */
     public void configureMainBoardClicks(
             BiConsumer<Integer, Integer> shotHandler) {
 
@@ -259,6 +319,10 @@ public class GameView {
 
 
 
+    /**
+     * Update board interaction.
+     * @param playerTurn parámetro playerTurn
+     */
     public void updateBoardInteraction(boolean playerTurn) {
 
         for (Node node : mainGrid.getChildren()) {
@@ -271,22 +335,39 @@ public class GameView {
 
 
     // ========== information ==========
+    /**
+     * Update remaining ships.
+     * @param machineShips parámetro machineShips
+     * @param playerShips parámetro playerShips
+     */
     public void updateRemainingShips(int machineShips, int playerShips) {
         remainingBotLabel.setText(String.valueOf(machineShips));
         remainingPlayerLabel.setText(String.valueOf(playerShips));
     }
 
 
+    /**
+     * Update turn label.
+     * @param nickname parámetro nickname
+     */
     public void updateTurnLabel(String nickname) {
         turnLabel.setText(nickname);
     }
 
 
+    /**
+     * Show message.
+     * @param message parámetro message
+     */
     public void showMessage(String message) {
         actionsField.setText(message);
     }
 
 
+    /**
+     * Obtiene turn label.
+     * @return resultado de la operación
+     */
     public Label getTurnLabel() {
         return turnLabel;
     }
@@ -295,6 +376,13 @@ public class GameView {
 
 
     // ========== Board utilities ==========
+    /**
+     * Obtiene cell pane.
+     * @param row parámetro row
+     * @param column parámetro column
+     * @param grid parámetro grid
+     * @return resultado de la operación
+     */
     private StackPane getCellPane(int row, int column, GridPane grid) {
         for (Node node : grid.getChildren()) {
             Integer nodeRow = GridPane.getRowIndex(node);

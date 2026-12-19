@@ -10,6 +10,9 @@ import java.nio.file.StandardCopyOption;
 
 
 
+/**
+ * Clase SavedBoardFile.
+ */
 public class SavedBoardFile {
     private static final String DIRECTORY = "saves";
     private static final String FILE_PATH = DIRECTORY + "/saved_game.dat";
@@ -18,6 +21,11 @@ public class SavedBoardFile {
 
 
 
+    /**
+     * Save.
+     * @param game parámetro game
+     * @throws IOException si ocurre un error durante la operación
+     */
     public void save(Game game) throws IOException {
         new File(DIRECTORY).mkdirs();
 
@@ -33,6 +41,12 @@ public class SavedBoardFile {
 
 
 
+    /**
+     * Load.
+     * @return resultado de la operación
+     * @throws IOException si ocurre un error durante la operación
+     * @throws ClassNotFoundException si ocurre un error durante la operación
+     */
     public Game load() throws IOException, ClassNotFoundException {
         try (ObjectInputStream input = new ObjectInputStream(
                 new FileInputStream(FILE_PATH))) {
@@ -45,6 +59,10 @@ public class SavedBoardFile {
 
 
 
+    /**
+     * Exists.
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     public boolean exists() {
         return new File(FILE_PATH).exists();
     }
@@ -53,6 +71,9 @@ public class SavedBoardFile {
 
 
 
+    /**
+     * Delete.
+     */
     public void delete() {
         new File(FILE_PATH).delete();
         new File(TEMP_PATH).delete();

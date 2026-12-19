@@ -33,6 +33,9 @@ import org.example.navalbattle.Views.EnemyFleetView;
 
 
 
+/**
+ * Clase PositionController.
+ */
 public class PositionController {
     private PositionView positionView;
 
@@ -88,6 +91,9 @@ public class PositionController {
 
 
     @FXML
+    /**
+     * Initialize.
+     */
     public void initialize() {
         continueBattleButton.setDisable(true);
         positionGrid.setFocusTraversable(true);
@@ -97,6 +103,10 @@ public class PositionController {
     }
 
 
+    /**
+     * Establece player.
+     * @param player parámetro player
+     */
     public void setPlayer(Player player) {
         this.player = player;
         this.board = player.getPositionBoard();
@@ -120,6 +130,11 @@ public class PositionController {
 
 
     // =========== Drag ==============0
+    /**
+     * Start ship drag.
+     * @param ship parámetro ship
+     * @param event parámetro event
+     */
     private void startShipDrag(Ship ship, MouseEvent event) {
         if (ship == null || ship.isPlaced()) {
             return;
@@ -193,6 +208,10 @@ public class PositionController {
     }
 
 
+    /**
+     * Update dragged ship.
+     * @param event parámetro event
+     */
     private void updateDraggedShip(MouseEvent event) {
         lastSceneX = event.getSceneX();
         lastSceneY = event.getSceneY();
@@ -229,6 +248,9 @@ public class PositionController {
     }
 
 
+    /**
+     * Cleanup ship drag.
+     */
     private void cleanupShipDrag() {
         if (dragScene != null) {
             if (dragHandler != null) {
@@ -270,6 +292,10 @@ public class PositionController {
     }
 
 
+    /**
+     * Finish ship drag.
+     * @param event parámetro event
+     */
     private void finishShipDrag(MouseEvent event) {
         try {
             Point2D position = positionGrid.sceneToLocal(
@@ -303,6 +329,10 @@ public class PositionController {
 
 
     // ========== About orientation ==========
+    /**
+     * Handle key pressed.
+     * @param event parámetro event
+     */
     private void handleKeyPressed(KeyEvent event) {
         if (event.getCode() == KeyCode.R) {
             rotateSelectedShip();
@@ -310,6 +340,9 @@ public class PositionController {
         }
     }
 
+    /**
+     * Rotate selected ship.
+     */
     private void rotateSelectedShip() {
         if (selectedShip == null || selectedShip.isPlaced()) {
             return;
@@ -331,12 +364,18 @@ public class PositionController {
 
 
     // ========== About fleet ==========
+    /**
+     * Create fleet.
+     */
     private void createFleet() {
         ShipFactory shipFactory = new ShipFactory();
         fleet = shipFactory.createFleet();
     }
 
 
+    /**
+     * Show available ships.
+     */
     private void showAvailableShips() {
         showShipType(aircraftCarrierPane, "aircraft");
         showShipType(submarinePane, "submarine");
@@ -346,6 +385,11 @@ public class PositionController {
 
 
 
+    /**
+     * Show ship type.
+     * @param pane parámetro pane
+     * @param shipName parámetro shipName
+     */
     private void showShipType(StackPane pane, String shipName) {
         Ship availableShip = null;
 
@@ -374,6 +418,9 @@ public class PositionController {
 
 
 
+    /**
+     * Update ship amounts.
+     */
     private void updateShipAmounts() {
         int aircraftCount = 0;
         int submarineCount = 0;
@@ -410,6 +457,11 @@ public class PositionController {
 
 
     // ========== About board ==========
+    /**
+     * Show ship preview.
+     * @param row parámetro row
+     * @param column parámetro column
+     */
     private void showShipPreview(int row, int column) {
         clearShipPreview();
 
@@ -439,6 +491,9 @@ public class PositionController {
 
 
 
+    /**
+     * Clear ship preview.
+     */
     private void clearShipPreview() {
         positionView.removeShipPreview();
 
@@ -448,6 +503,12 @@ public class PositionController {
 
 
 
+    /**
+     * Place selected ship.
+     * @param row parámetro row
+     * @param column parámetro column
+     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     */
     private boolean placeSelectedShip(int row, int column) {
         clearShipPreview();
         if (selectedShip == null) {
@@ -495,6 +556,10 @@ public class PositionController {
 
 
     // ========== About game continuation ==========
+    /**
+     * Continue battle.
+     * @param event parámetro event
+     */
     private void continueBattle(ActionEvent event) {
         if (!player.placeFleet()) {
             positionsArea.setText("Place all ships first.");
@@ -520,12 +585,21 @@ public class PositionController {
 
     // =========== Show View ==========
     @FXML
+    /**
+     * Establece position view.
+     * @param positionView parámetro positionView
+     */
     public void setPositionView(PositionView positionView) {
         this.positionView = positionView;
     }
 
 
 
+    /**
+     * Show game view.
+     * @param event parámetro event
+     * @throws IOException si ocurre un error durante la operación
+     */
     public void showGameView(ActionEvent event) throws IOException {
         machine.setShootStrategy(new AdjacentShot());
 
@@ -538,6 +612,11 @@ public class PositionController {
 
 
     @FXML
+    /**
+     * Exit game.
+     * @param event parámetro event
+     * @throws IOException si ocurre un error durante la operación
+     */
     void exitGame(ActionEvent event) throws IOException {
         new NavigatorController().exitToWelcome(event);
     }
@@ -546,12 +625,19 @@ public class PositionController {
 
     // idk
     @FXML
+    /**
+     * Instructions.
+     */
     public void instructions() {
         alertBox.showInstructions();
     }
 
 
 
+    /**
+     * Show enemy fleet.
+     * @param event parámetro event
+     */
     private void showEnemyFleet(ActionEvent event) {
         try {
             Scene scene = ((Node) event.getSource()).getScene();

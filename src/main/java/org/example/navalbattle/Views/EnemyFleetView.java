@@ -14,10 +14,20 @@ import org.example.navalbattle.Controllers.EnemyFleetController;
 import java.io.IOException;
 
 
+/**
+ * Clase EnemyFleetView.
+ */
 public class EnemyFleetView {
     private static final int CELL_SIZE = 46;
     private GridPane mainGrid;
 
+    /**
+     * Load.
+     * @param board parámetro board
+     * @param backAction parámetro backAction
+     * @return resultado de la operación
+     * @throws IOException si ocurre un error durante la operación
+     */
     public Parent load(Board board, Runnable backAction) throws IOException {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource(
@@ -37,6 +47,10 @@ public class EnemyFleetView {
     }
 
 
+    /**
+     * Draw board.
+     * @param board parámetro board
+     */
     public void drawBoard(Board board) {
         mainGrid.getChildren().clear();
 
@@ -70,6 +84,10 @@ public class EnemyFleetView {
 
 
 
+    /**
+     * Draw ship.
+     * @param ship parámetro ship
+     */
     private void drawShip(Ship ship) {
         ShipShape shipShape = new ShipShape(ship, CELL_SIZE);
 
