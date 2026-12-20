@@ -20,7 +20,7 @@ import java.io.IOException;
 
 
 /**
- * Clase PositionView.
+ * Class PositionView.
  */
 public class PositionView {
     private GridPane positionGrid;
@@ -35,9 +35,9 @@ public class PositionView {
 
 
     /**
-     * Load.
-     * @return resultado de la operación
-     * @throws IOException si ocurre un error durante la operación
+     * Loads the view.
+     * @return operation result
+     * @throws IOException if an error occurs during the operation
      */
     public Parent load() throws IOException {
         FXMLLoader loader = new FXMLLoader(
@@ -61,8 +61,8 @@ public class PositionView {
 
 
     /**
-     * Obtiene root.
-     * @return resultado de la operación
+     * Gets root.
+     * @return operation result
      */
     public Parent getRoot() {
         return root;
@@ -72,7 +72,7 @@ public class PositionView {
 
     /**
      * Position view.
-     * @param player parámetro player
+     * @param player the player value
      */
     public PositionView(Player player) {
         this.player = player;
@@ -81,8 +81,8 @@ public class PositionView {
 
 
     /**
-     * Establece player.
-     * @param player parámetro player
+     * Sets player.
+     * @param player the player value
      */
     public void setPlayer(Player player) {
         this.player = player;
@@ -106,7 +106,7 @@ public class PositionView {
 
     /**
      * Draw ship.
-     * @param ship parámetro ship
+     * @param ship the ship value
      */
     public void drawShip(Ship ship) {
         ShipShape shipShape = new ShipShape(ship, CELL_SIZE);
@@ -139,10 +139,10 @@ public class PositionView {
     // ========= idk ==========
     /**
      * Update dragged ship position.
-     * @param draggedShipShape parámetro draggedShipShape
-     * @param dragLayer parámetro dragLayer
-     * @param sceneX parámetro sceneX
-     * @param sceneY parámetro sceneY
+     * @param draggedShipShape the draggedShipShape value
+     * @param dragLayer the dragLayer value
+     * @param sceneX the sceneX value
+     * @param sceneY the sceneY value
      */
     public void updateDraggedShipPosition(
             ShipShape draggedShipShape,
@@ -161,9 +161,9 @@ public class PositionView {
 
     /**
      * Show ship type.
-     * @param pane parámetro pane
-     * @param availableShip parámetro availableShip
-     * @param dragHandler parámetro dragHandler
+     * @param pane the pane value
+     * @param availableShip the availableShip value
+     * @param dragHandler the dragHandler value
      */
     public void showShipType(
             StackPane pane,
@@ -193,9 +193,9 @@ public class PositionView {
 
     /**
      * Show ship preview.
-     * @param ship parámetro ship
-     * @param row parámetro row
-     * @param column parámetro column
+     * @param ship the ship value
+     * @param row the row value
+     * @param column the column value
      */
     public void showShipPreview(Ship ship, int row, int column) {
         previewShape = new ShipShape(ship, CELL_SIZE);

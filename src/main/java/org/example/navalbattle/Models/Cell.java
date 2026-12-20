@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 
 /**
- * Clase Cell.
+ * Class Cell.
  */
 public class Cell implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -17,9 +17,9 @@ public class Cell implements Serializable {
 
 
     /**
-     * Constructor de la clase.
-     * @param row parámetro row
-     * @param column parámetro column
+     * Creates a new instance.
+     * @param row the row value
+     * @param column the column value
      */
     public Cell(int row, int column) {
         this.row = row;
@@ -34,8 +34,8 @@ public class Cell implements Serializable {
 
     // ========== About shots ==========
     /**
-     * Receive shot.
-     * @return resultado de la operación
+     * Processes an incoming shot.
+     * @return operation result
      */
     public ShotResult receiveShot() {
         if (shipComponent == null) {
@@ -57,8 +57,8 @@ public class Cell implements Serializable {
 
 
     /**
-     * Indica si shot.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether shot.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isShot() {
         return state.isShot();
@@ -70,8 +70,8 @@ public class Cell implements Serializable {
 
     // ========== About ship ==========
     /**
-     * Attach ship component.
-     * @param shipComponent parámetro shipComponent
+     * Attaches a ship component.
+     * @param shipComponent the shipComponent value
      */
     public void attachShipComponent(ShipComponent shipComponent) {
         this.shipComponent = shipComponent;
@@ -81,7 +81,7 @@ public class Cell implements Serializable {
 
 
     /**
-     * Detach ship component.
+     * Detaches a ship component.
      */
     public void detachShipComponent() {
         this.shipComponent = null;
@@ -90,8 +90,8 @@ public class Cell implements Serializable {
 
 
     /**
-     * Indica si tiene ship.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether it has ship.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean hasShip() {
         return shipComponent != null;
@@ -99,8 +99,8 @@ public class Cell implements Serializable {
 
 
     /**
-     * Obtiene ship component.
-     * @return resultado de la operación
+     * Gets ship component.
+     * @return operation result
      */
     public ShipComponent getShipComponent() {
         return shipComponent;
@@ -112,16 +112,16 @@ public class Cell implements Serializable {
 
     // ========== About cell info ==========
     /**
-     * Obtiene row.
-     * @return valor numérico resultante
+     * Gets row.
+     * @return resulting numeric value
      */
     public int getRow() {
         return row;
     }
 
     /**
-     * Obtiene state.
-     * @return resultado de la operación
+     * Gets state.
+     * @return operation result
      */
     public CellState getState() {
         return state;
@@ -129,8 +129,8 @@ public class Cell implements Serializable {
 
 
     /**
-     * Obtiene column.
-     * @return valor numérico resultante
+     * Gets column.
+     * @return resulting numeric value
      */
     public int getColumn() {
         return column;

@@ -3,7 +3,7 @@ package org.example.navalbattle.Models;
 
 
 /**
- * Enumeración ShotResult.
+ * Enum ShotResult.
  */
 public enum ShotResult {
     //Enums
@@ -13,8 +13,8 @@ public enum ShotResult {
 
 
     /**
-     * Allows another shot.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Indicates whether another shot is allowed.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean allowsAnotherShot() {
         if (this == WATER) {

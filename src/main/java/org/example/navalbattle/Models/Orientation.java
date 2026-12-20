@@ -3,7 +3,7 @@ package org.example.navalbattle.Models;
 
 
 /**
- * Enumeración Orientation.
+ * Enum Orientation.
  */
 public enum Orientation {
     // enum variables
@@ -13,8 +13,8 @@ public enum Orientation {
 
 
     /**
-     * Opposite.
-     * @return resultado de la operación
+     * Returns the opposite orientation.
+     * @return operation result
      */
     public Orientation opposite() {
         if (this == HORIZONTAL) {
@@ -25,8 +25,8 @@ public enum Orientation {
 
 
     /**
-     * Obtiene row step.
-     * @return valor numérico resultante
+     * Gets row step.
+     * @return resulting numeric value
      */
     public int getRowStep() {
         if (this == VERTICAL) {
@@ -37,8 +37,8 @@ public enum Orientation {
 
 
     /**
-     * Obtiene column step.
-     * @return valor numérico resultante
+     * Gets column step.
+     * @return resulting numeric value
      */
     public int getColumnStep() {
         if (this == HORIZONTAL) {

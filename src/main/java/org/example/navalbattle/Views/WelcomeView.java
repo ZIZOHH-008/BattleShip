@@ -6,14 +6,14 @@ import javafx.scene.Parent;
 import java.io.IOException;
 
 /**
- * Clase WelcomeView.
+ * Class WelcomeView.
  */
 public class WelcomeView {
 
     /**
-     * Load.
-     * @return resultado de la operación
-     * @throws IOException si ocurre un error durante la operación
+     * Loads the view.
+     * @return operation result
+     * @throws IOException if an error occurs during the operation
      */
     public Parent load() throws IOException {
         FXMLLoader loader = new FXMLLoader(

@@ -16,14 +16,14 @@ import org.example.navalbattle.Models.ShotResult;
 
 
 /**
- * Clase BoardView.
+ * Class BoardView.
  */
 public class BoardView {
     public static final int CELL_SIZE = 46;
 
     /**
      * Create board.
-     * @param grid parámetro grid
+     * @param grid the grid value
      */
     public static void createBoard(GridPane grid) {
         int boardSize = 10;
@@ -54,10 +54,10 @@ public class BoardView {
     }
 
     /**
-     * Show shot result.
-     * @param cell parámetro cell
-     * @param result parámetro result
-     * @param isMainBoard parámetro isMainBoard
+     * Shows a shot result.
+     * @param cell the cell value
+     * @param result the result value
+     * @param isMainBoard the isMainBoard value
      */
     public static void showShotResult(
             StackPane cell,
@@ -94,7 +94,7 @@ public class BoardView {
 
     /**
      * Create bomb.
-     * @return resultado de la operación
+     * @return operation result
      */
     private static Group createBomb() {
         Circle body = new Circle(9, Color.BLACK);
@@ -118,7 +118,7 @@ public class BoardView {
 
     /**
      * Create fire.
-     * @return resultado de la operación
+     * @return operation result
      */
     private static Group createFire() {
         Polygon outerFlame = new Polygon(

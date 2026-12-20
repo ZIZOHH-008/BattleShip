@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 
 /**
- * Clase Ship.
+ * Class Ship.
  */
 public class Ship implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -22,9 +22,9 @@ public class Ship implements Serializable {
 
 
     /**
-     * Constructor de la clase.
-     * @param name parámetro name
-     * @param size parámetro size
+     * Creates a new instance.
+     * @param name the name value
+     * @param size the size value
      */
     public Ship(String name, int size) {
         this.name = name;
@@ -41,9 +41,9 @@ public class Ship implements Serializable {
     // ========== About ship's place ==========
     /**
      * Place.
-     * @param startRow parámetro startRow
-     * @param startColumn parámetro startColumn
-     * @param orientation parámetro orientation
+     * @param startRow the startRow value
+     * @param startColumn the startColumn value
+     * @param orientation the orientation value
      */
     public void place(int startRow, int startColumn, Orientation orientation) {
         this.startRow = startRow;
@@ -77,8 +77,8 @@ public class Ship implements Serializable {
 
 
     /**
-     * Indica si placed.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether placed.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isPlaced() {
         return placed;
@@ -89,8 +89,8 @@ public class Ship implements Serializable {
 
     // ========== About state ==========
     /**
-     * Indica si sunk.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether sunk.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isSunk() {
         if (components.isEmpty()) {
@@ -127,48 +127,48 @@ public class Ship implements Serializable {
 
     // ========== About ship info ==========
     /**
-     * Obtiene name.
-     * @return cadena resultante
+     * Gets name.
+     * @return resulting string
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Obtiene size.
-     * @return valor numérico resultante
+     * Gets size.
+     * @return resulting numeric value
      */
     public int getSize() {
         return size;
     }
 
     /**
-     * Obtiene orientation.
-     * @return resultado de la operación
+     * Gets orientation.
+     * @return operation result
      */
     public Orientation getOrientation() {
         return orientation;
     }
 
     /**
-     * Obtiene start row.
-     * @return valor numérico resultante
+     * Gets start row.
+     * @return resulting numeric value
      */
     public int getStartRow() {
         return startRow;
     }
 
     /**
-     * Obtiene start column.
-     * @return valor numérico resultante
+     * Gets start column.
+     * @return resulting numeric value
      */
     public int getStartColumn() {
         return startColumn;
     }
 
     /**
-     * Obtiene components.
-     * @return resultado de la operación
+     * Gets components.
+     * @return operation result
      */
     public ArrayList<ShipComponent> getComponents() {
         return components;

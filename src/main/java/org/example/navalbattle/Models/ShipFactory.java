@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 
 /**
- * Clase ShipFactory.
+ * Class ShipFactory.
  */
 public class ShipFactory {
     private static final int CARRIER_SIZE = 4;
@@ -21,7 +21,7 @@ public class ShipFactory {
     // ========== About each ship ==========
     /**
      * Create carrier.
-     * @return resultado de la operación
+     * @return operation result
      */
     public Ship createCarrier() {
         return new Ship("Aircraft Carrier", CARRIER_SIZE);
@@ -29,7 +29,7 @@ public class ShipFactory {
 
     /**
      * Create submarine.
-     * @return resultado de la operación
+     * @return operation result
      */
     public Ship createSubmarine() {
         return new Ship("Submarine", SUBMARINE_SIZE);
@@ -37,7 +37,7 @@ public class ShipFactory {
 
     /**
      * Create destroyer.
-     * @return resultado de la operación
+     * @return operation result
      */
     public Ship createDestroyer() {
         return new Ship("Destroyer", DESTROYER_SIZE);
@@ -45,7 +45,7 @@ public class ShipFactory {
 
     /**
      * Create frigate.
-     * @return resultado de la operación
+     * @return operation result
      */
     public Ship createFrigate() {
         return new Ship("Frigate", FRIGATE_SIZE);
@@ -54,7 +54,7 @@ public class ShipFactory {
     // ========== About Fleet ==========
     /**
      * Create fleet.
-     * @return resultado de la operación
+     * @return operation result
      */
     public ArrayList<Ship> createFleet() {
         ArrayList<Ship> fleet = new ArrayList<Ship>();

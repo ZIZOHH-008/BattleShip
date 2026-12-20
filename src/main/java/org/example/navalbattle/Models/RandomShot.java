@@ -5,7 +5,7 @@ import java.util.Random;
 
 
 /**
- * Clase RandomShot.
+ * Class RandomShot.
  */
 public class RandomShot implements IShootStrategy {
     private static final long serialVersionUID = 1L;
@@ -15,8 +15,8 @@ public class RandomShot implements IShootStrategy {
     @Override
     /**
      * Select target.
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     public Cell selectTarget(ArrayList<Cell> availableTargets) {
         if (availableTargets == null || availableTargets.isEmpty()) {
@@ -30,8 +30,8 @@ public class RandomShot implements IShootStrategy {
     @Override
     /**
      * Update last shot.
-     * @param lastTarget parámetro lastTarget
-     * @param result parámetro result
+     * @param lastTarget the lastTarget value
+     * @param result the result value
      */
     public void updateLastShot(Cell lastTarget, ShotResult result) {}
 }

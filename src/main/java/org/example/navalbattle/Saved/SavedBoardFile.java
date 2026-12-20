@@ -11,7 +11,7 @@ import java.nio.file.StandardCopyOption;
 
 
 /**
- * Clase SavedBoardFile.
+ * Class SavedBoardFile.
  */
 public class SavedBoardFile {
     private static final String DIRECTORY = "saves";
@@ -23,8 +23,8 @@ public class SavedBoardFile {
 
     /**
      * Save.
-     * @param game parámetro game
-     * @throws IOException si ocurre un error durante la operación
+     * @param game the game value
+     * @throws IOException if an error occurs during the operation
      */
     public void save(Game game) throws IOException {
         new File(DIRECTORY).mkdirs();
@@ -42,10 +42,10 @@ public class SavedBoardFile {
 
 
     /**
-     * Load.
-     * @return resultado de la operación
-     * @throws IOException si ocurre un error durante la operación
-     * @throws ClassNotFoundException si ocurre un error durante la operación
+     * Loads the view.
+     * @return operation result
+     * @throws IOException if an error occurs during the operation
+     * @throws ClassNotFoundException if an error occurs during the operation
      */
     public Game load() throws IOException, ClassNotFoundException {
         try (ObjectInputStream input = new ObjectInputStream(
@@ -61,7 +61,7 @@ public class SavedBoardFile {
 
     /**
      * Exists.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean exists() {
         return new File(FILE_PATH).exists();

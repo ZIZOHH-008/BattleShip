@@ -1,7 +1,7 @@
 package org.example.navalbattle.Models;
 
 /**
- * Enumeración CellState.
+ * Enum CellState.
  */
 public enum CellState {
     //Enums
@@ -13,8 +13,8 @@ public enum CellState {
 
 
     /**
-     * Indica si shot.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether shot.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isShot() {
         return this == WATER || this == HIT || this == SUNK;

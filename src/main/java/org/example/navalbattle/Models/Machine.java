@@ -6,7 +6,7 @@ import java.util.Random;
 
 
 /**
- * Clase Machine.
+ * Class Machine.
  */
 public class Machine extends Player {
     private static final long serialVersionUID = 1L;
@@ -18,7 +18,7 @@ public class Machine extends Player {
 
 
     /**
-     * Constructor de la clase.
+     * Creates a new instance.
      */
     public Machine() {
         super("Bot");
@@ -34,7 +34,7 @@ public class Machine extends Player {
     // ======= About fleets ========
     /**
      * Create fleet.
-     * @return resultado de la operación
+     * @return operation result
      */
     private ArrayList<Ship> createFleet() {
         ShipFactory shipFactory = new ShipFactory();
@@ -82,7 +82,7 @@ public class Machine extends Player {
     // ======= About fleets ========
     /**
      * Shoot.
-     * @return resultado de la operación
+     * @return operation result
      */
     public ShotResult shoot() {
         Cell target = shootStrategy.selectTarget(availableTargets);
@@ -103,8 +103,8 @@ public class Machine extends Player {
 
 
     /**
-     * Establece shoot strategy.
-     * @param shootStrategy parámetro shootStrategy
+     * Sets shoot strategy.
+     * @param shootStrategy the shootStrategy value
      */
     public void setShootStrategy(IShootStrategy shootStrategy) {
         if (shootStrategy == null) {
@@ -118,7 +118,7 @@ public class Machine extends Player {
 
     /**
      * Initialize targets.
-     * @param targetBoard parámetro targetBoard
+     * @param targetBoard the targetBoard value
      */
     public void initializeTargets(Board targetBoard) {
         availableTargets.clear();
@@ -132,8 +132,8 @@ public class Machine extends Player {
 
 
     /**
-     * Obtiene last target.
-     * @return resultado de la operación
+     * Gets last target.
+     * @return operation result
      */
     public Cell getLastTarget() {
         return lastTarget;

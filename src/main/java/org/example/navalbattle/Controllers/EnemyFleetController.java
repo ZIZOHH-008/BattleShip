@@ -12,7 +12,7 @@ import org.example.navalbattle.Views.EnemyFleetView;
 
 
 /**
- * Clase EnemyFleetController.
+ * Class EnemyFleetController.
  */
 public class EnemyFleetController {
     @FXML private Button backButton;
@@ -27,7 +27,7 @@ public class EnemyFleetController {
 
     @FXML
     /**
-     * Initialize.
+     * Initializes the controller.
      */
     public void initialize() {
         backButton.setOnAction(this::goBackPosition);
@@ -36,8 +36,8 @@ public class EnemyFleetController {
 
 
     /**
-     * Establece enemy fleet view.
-     * @param enemyFleetView parámetro enemyFleetView
+     * Sets enemy fleet view.
+     * @param enemyFleetView the enemyFleetView value
      */
     public void setEnemyFleetView(EnemyFleetView enemyFleetView) {
         this.enemyFleetView = enemyFleetView;
@@ -46,8 +46,8 @@ public class EnemyFleetController {
 
 
     /**
-     * Establece board.
-     * @param board parámetro board
+     * Sets board.
+     * @param board the board value
      */
     public void setBoard(Board board) {
         this.board = board;
@@ -57,8 +57,8 @@ public class EnemyFleetController {
 
 
     /**
-     * Establece back action.
-     * @param backAction parámetro backAction
+     * Sets back action.
+     * @param backAction the backAction value
      */
     public void setBackAction(Runnable backAction) {
         this.backAction = backAction;
@@ -69,7 +69,7 @@ public class EnemyFleetController {
     @FXML
     /**
      * Go back position.
-     * @param event parámetro event
+     * @param event the event value
      */
     private void goBackPosition(ActionEvent event) {
 

@@ -8,7 +8,7 @@ import java.io.*;
 
 
 /**
- * Clase SavedPlayerFile.
+ * Class SavedPlayerFile.
  */
 public class SavedPlayerFile {
     private static final String DIRECTORY = "saves";
@@ -19,9 +19,9 @@ public class SavedPlayerFile {
 
     /**
      * Save.
-     * @param player parámetro player
-     * @param machine parámetro machine
-     * @throws IOException si ocurre un error durante la operación
+     * @param player the player value
+     * @param machine the machine value
+     * @throws IOException if an error occurs during the operation
      */
     public void save(Player player, Machine machine) throws IOException {
         File directory = new File(DIRECTORY);
@@ -45,7 +45,7 @@ public class SavedPlayerFile {
 
     /**
      * Exists.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean exists() {
         return new File(FILE_PATH).exists();

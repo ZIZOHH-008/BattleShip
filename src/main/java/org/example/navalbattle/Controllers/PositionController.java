@@ -34,7 +34,7 @@ import org.example.navalbattle.Views.EnemyFleetView;
 
 
 /**
- * Clase PositionController.
+ * Class PositionController.
  */
 public class PositionController {
     private PositionView positionView;
@@ -92,7 +92,7 @@ public class PositionController {
 
     @FXML
     /**
-     * Initialize.
+     * Initializes the controller.
      */
     public void initialize() {
         continueBattleButton.setDisable(true);
@@ -104,8 +104,8 @@ public class PositionController {
 
 
     /**
-     * Establece player.
-     * @param player parámetro player
+     * Sets player.
+     * @param player the player value
      */
     public void setPlayer(Player player) {
         this.player = player;
@@ -132,8 +132,8 @@ public class PositionController {
     // =========== Drag ==============0
     /**
      * Start ship drag.
-     * @param ship parámetro ship
-     * @param event parámetro event
+     * @param ship the ship value
+     * @param event the event value
      */
     private void startShipDrag(Ship ship, MouseEvent event) {
         if (ship == null || ship.isPlaced()) {
@@ -210,7 +210,7 @@ public class PositionController {
 
     /**
      * Update dragged ship.
-     * @param event parámetro event
+     * @param event the event value
      */
     private void updateDraggedShip(MouseEvent event) {
         lastSceneX = event.getSceneX();
@@ -294,7 +294,7 @@ public class PositionController {
 
     /**
      * Finish ship drag.
-     * @param event parámetro event
+     * @param event the event value
      */
     private void finishShipDrag(MouseEvent event) {
         try {
@@ -331,7 +331,7 @@ public class PositionController {
     // ========== About orientation ==========
     /**
      * Handle key pressed.
-     * @param event parámetro event
+     * @param event the event value
      */
     private void handleKeyPressed(KeyEvent event) {
         if (event.getCode() == KeyCode.R) {
@@ -387,8 +387,8 @@ public class PositionController {
 
     /**
      * Show ship type.
-     * @param pane parámetro pane
-     * @param shipName parámetro shipName
+     * @param pane the pane value
+     * @param shipName the shipName value
      */
     private void showShipType(StackPane pane, String shipName) {
         Ship availableShip = null;
@@ -459,8 +459,8 @@ public class PositionController {
     // ========== About board ==========
     /**
      * Show ship preview.
-     * @param row parámetro row
-     * @param column parámetro column
+     * @param row the row value
+     * @param column the column value
      */
     private void showShipPreview(int row, int column) {
         clearShipPreview();
@@ -505,9 +505,9 @@ public class PositionController {
 
     /**
      * Place selected ship.
-     * @param row parámetro row
-     * @param column parámetro column
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * @param row the row value
+     * @param column the column value
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     private boolean placeSelectedShip(int row, int column) {
         clearShipPreview();
@@ -558,7 +558,7 @@ public class PositionController {
     // ========== About game continuation ==========
     /**
      * Continue battle.
-     * @param event parámetro event
+     * @param event the event value
      */
     private void continueBattle(ActionEvent event) {
         if (!player.placeFleet()) {
@@ -586,8 +586,8 @@ public class PositionController {
     // =========== Show View ==========
     @FXML
     /**
-     * Establece position view.
-     * @param positionView parámetro positionView
+     * Sets position view.
+     * @param positionView the positionView value
      */
     public void setPositionView(PositionView positionView) {
         this.positionView = positionView;
@@ -596,9 +596,9 @@ public class PositionController {
 
 
     /**
-     * Show game view.
-     * @param event parámetro event
-     * @throws IOException si ocurre un error durante la operación
+     * Shows the game view.
+     * @param event the event value
+     * @throws IOException if an error occurs during the operation
      */
     public void showGameView(ActionEvent event) throws IOException {
         machine.setShootStrategy(new AdjacentShot());
@@ -613,9 +613,9 @@ public class PositionController {
 
     @FXML
     /**
-     * Exit game.
-     * @param event parámetro event
-     * @throws IOException si ocurre un error durante la operación
+     * Exits the game.
+     * @param event the event value
+     * @throws IOException if an error occurs during the operation
      */
     void exitGame(ActionEvent event) throws IOException {
         new NavigatorController().exitToWelcome(event);
@@ -626,7 +626,7 @@ public class PositionController {
     // idk
     @FXML
     /**
-     * Instructions.
+     * Shows instructions.
      */
     public void instructions() {
         alertBox.showInstructions();
@@ -635,8 +635,8 @@ public class PositionController {
 
 
     /**
-     * Show enemy fleet.
-     * @param event parámetro event
+     * Shows the enemy fleet.
+     * @param event the event value
      */
     private void showEnemyFleet(ActionEvent event) {
         try {

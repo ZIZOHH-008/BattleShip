@@ -1,12 +1,12 @@
 package org.example.navalbattle.Models;
 
 /**
- * Clase InvalidPlace.
+ * Class InvalidPlace.
  */
 public class InvalidPlace extends RuntimeException {
     /**
      * Invalid place.
-     * @param message parámetro message
+     * @param message the message value
      */
     public InvalidPlace(String message) {
         super(message);

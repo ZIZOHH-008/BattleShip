@@ -15,18 +15,18 @@ import java.io.IOException;
 
 
 /**
- * Clase EnemyFleetView.
+ * Class EnemyFleetView.
  */
 public class EnemyFleetView {
     private static final int CELL_SIZE = 46;
     private GridPane mainGrid;
 
     /**
-     * Load.
-     * @param board parámetro board
-     * @param backAction parámetro backAction
-     * @return resultado de la operación
-     * @throws IOException si ocurre un error durante la operación
+     * Loads the view.
+     * @param board the board value
+     * @param backAction the backAction value
+     * @return operation result
+     * @throws IOException if an error occurs during the operation
      */
     public Parent load(Board board, Runnable backAction) throws IOException {
         FXMLLoader loader = new FXMLLoader(
@@ -49,7 +49,7 @@ public class EnemyFleetView {
 
     /**
      * Draw board.
-     * @param board parámetro board
+     * @param board the board value
      */
     public void drawBoard(Board board) {
         mainGrid.getChildren().clear();
@@ -86,7 +86,7 @@ public class EnemyFleetView {
 
     /**
      * Draw ship.
-     * @param ship parámetro ship
+     * @param ship the ship value
      */
     private void drawShip(Ship ship) {
         ShipShape shipShape = new ShipShape(ship, CELL_SIZE);

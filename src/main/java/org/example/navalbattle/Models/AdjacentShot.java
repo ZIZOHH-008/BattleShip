@@ -5,7 +5,7 @@ import java.util.Random;
 
 
 /**
- * Clase AdjacentShot.
+ * Class AdjacentShot.
  */
 public class AdjacentShot implements IShootStrategy {
     private static final long serialVersionUID = 1L;
@@ -21,8 +21,8 @@ public class AdjacentShot implements IShootStrategy {
     @Override
     /**
      * Select target.
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     public Cell selectTarget(ArrayList<Cell> availableTargets) {
         if (availableTargets == null || availableTargets.isEmpty()) {
@@ -46,8 +46,8 @@ public class AdjacentShot implements IShootStrategy {
 
     /**
      * Select adjacent target.
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     private Cell selectAdjacentTarget(ArrayList<Cell> availableTargets) {
         Cell firstHit = hitTargets.get(0);
@@ -80,8 +80,8 @@ public class AdjacentShot implements IShootStrategy {
 
     /**
      * Select along direction.
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     private Cell selectAlongDirection(ArrayList<Cell> availableTargets) {
         int minimum = Integer.MAX_VALUE;
@@ -125,10 +125,10 @@ public class AdjacentShot implements IShootStrategy {
 
     /**
      * Find target at.
-     * @param row parámetro row
-     * @param column parámetro column
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param row the row value
+     * @param column the column value
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     private Cell findTargetAt(int row, int column, ArrayList<Cell> availableTargets) {
         for (Cell cell : availableTargets) {
@@ -146,10 +146,10 @@ public class AdjacentShot implements IShootStrategy {
 
     /**
      * Select available end.
-     * @param firstTarget parámetro firstTarget
-     * @param secondTarget parámetro secondTarget
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param firstTarget the firstTarget value
+     * @param secondTarget the secondTarget value
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     private Cell selectAvailableEnd(Cell firstTarget, Cell secondTarget, ArrayList<Cell> availableTargets) {
         ArrayList<Cell> availableEnds = new ArrayList<Cell>();
@@ -181,8 +181,8 @@ public class AdjacentShot implements IShootStrategy {
 
     /**
      * Select random target.
-     * @param availableTargets parámetro availableTargets
-     * @return resultado de la operación
+     * @param availableTargets the availableTargets value
+     * @return operation result
      */
     private Cell selectRandomTarget(ArrayList<Cell> availableTargets) {
         if (availableTargets.isEmpty()) {
@@ -202,8 +202,8 @@ public class AdjacentShot implements IShootStrategy {
     @Override
     /**
      * Update last shot.
-     * @param lastTarget parámetro lastTarget
-     * @param result parámetro result
+     * @param lastTarget the lastTarget value
+     * @param result the result value
      */
     public void updateLastShot(Cell lastTarget, ShotResult result) {
 

@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 
 /**
- * Interfaz IShootStrategy.
+ * Interface IShootStrategy.
  */
 public interface IShootStrategy extends Serializable {
     Cell selectTarget(ArrayList<Cell> availableTargets);

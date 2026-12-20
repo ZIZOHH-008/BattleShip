@@ -13,7 +13,7 @@ import java.io.IOException;
 
 
 /**
- * Clase FinalController.
+ * Class FinalController.
  */
 public class FinalController {
     @FXML private Button mainMenuButton;
@@ -22,8 +22,8 @@ public class FinalController {
 
 
     /**
-     * Establece winner.
-     * @param playerWon parámetro playerWon
+     * Sets winner.
+     * @param playerWon the playerWon value
      */
     public void setWinner(boolean playerWon) {
         if (playerWon) {
@@ -44,9 +44,9 @@ public class FinalController {
 
     @FXML
     /**
-     * Exit game.
-     * @param event parámetro event
-     * @throws IOException si ocurre un error durante la operación
+     * Exits the game.
+     * @param event the event value
+     * @throws IOException if an error occurs during the operation
      */
     void exitGame(ActionEvent event) throws IOException {
         new NavigatorController().exitToWelcome(event);

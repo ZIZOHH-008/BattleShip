@@ -15,7 +15,7 @@ import java.util.Queue;
 
 
 /**
- * Clase TurnQueue.
+ * Class TurnQueue.
  */
 public class TurnQueue implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -32,9 +32,9 @@ public class TurnQueue implements Serializable {
 
 
     /**
-     * Initialize.
-     * @param player parámetro player
-     * @param machine parámetro machine
+     * Initializes the controller.
+     * @param player the player value
+     * @param machine the machine value
      */
     public void initialize(Player player, Machine machine) {
         turns.clear();
@@ -61,8 +61,8 @@ public class TurnQueue implements Serializable {
 
 
     /**
-     * Obtiene current player.
-     * @return resultado de la operación
+     * Gets current player.
+     * @return operation result
      */
     public Player getCurrentPlayer() {
         return turns.peek();

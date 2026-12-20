@@ -4,7 +4,7 @@ import javafx.application.Platform;
 import javafx.util.Duration;
 
 /**
- * Clase TurnThread.
+ * Class TurnThread.
  */
 public class TurnThread extends Thread {
 
@@ -13,8 +13,8 @@ public class TurnThread extends Thread {
 
     /**
      * Turn thread.
-     * @param delay parámetro delay
-     * @param task parámetro task
+     * @param delay the delay value
+     * @param task the task value
      */
     public TurnThread(Duration delay, Runnable task) {
         this.delayMillis = (int) delay.toMillis();
@@ -24,7 +24,7 @@ public class TurnThread extends Thread {
 
     @Override
     /**
-     * Run.
+     * Executes the thread task.
      */
     public void run() {
         try {

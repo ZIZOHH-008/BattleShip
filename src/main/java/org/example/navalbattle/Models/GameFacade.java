@@ -8,7 +8,7 @@ import java.io.IOException;
 
 
 /**
- * Clase GameFacade.
+ * Class GameFacade.
  */
 public class GameFacade {
     private static final int TOTAL_SHIPS = 10;
@@ -19,7 +19,7 @@ public class GameFacade {
 
     /**
      * Game facade.
-     * @param game parámetro game
+     * @param game the game value
      */
     public GameFacade(Game game) {
         this.game = game;
@@ -29,12 +29,12 @@ public class GameFacade {
 
     // ========== Shots ==========
     /**
-     * Player shoot.
-     * @param row parámetro row
-     * @param column parámetro column
-     * @return resultado de la operación
-     * @throws InvalidShot si ocurre un error durante la operación
-     * @throws GameOver si ocurre un error durante la operación
+     * Processes a player shot.
+     * @param row the row value
+     * @param column the column value
+     * @return operation result
+     * @throws InvalidShot if an error occurs during the operation
+     * @throws GameOver if an error occurs during the operation
      */
     public ShotResult playerShoot(int row, int column) throws InvalidShot, GameOver {
         return game.playerShoot(row, column);
@@ -42,10 +42,10 @@ public class GameFacade {
 
 
     /**
-     * Machine shoot.
-     * @return resultado de la operación
-     * @throws InvalidShot si ocurre un error durante la operación
-     * @throws GameOver si ocurre un error durante la operación
+     * Processes a machine shot.
+     * @return operation result
+     * @throws InvalidShot if an error occurs during the operation
+     * @throws GameOver if an error occurs during the operation
      */
     public ShotResult machineShoot() throws InvalidShot, GameOver {
         return game.machineShoot();
@@ -53,8 +53,8 @@ public class GameFacade {
 
 
     /**
-     * Obtiene machine last target.
-     * @return resultado de la operación
+     * Gets machine last target.
+     * @return operation result
      */
     public Cell getMachineLastTarget() {
         return game.getMachine().getLastTarget();
@@ -64,8 +64,8 @@ public class GameFacade {
 
     // ========== Game state ==========
     /**
-     * Indica si finished.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether finished.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isFinished() {
         return game.isFinished();
@@ -73,8 +73,8 @@ public class GameFacade {
 
 
     /**
-     * Indica si player turn.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether player turn.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isPlayerTurn() {
         return game.getCurrentPlayer() == game.getPlayer();
@@ -82,8 +82,8 @@ public class GameFacade {
 
 
     /**
-     * Indica si machine turn.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether machine turn.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isMachineTurn() {
         return game.getCurrentPlayer() == game.getMachine();
@@ -92,7 +92,7 @@ public class GameFacade {
 
     /**
      * Player won.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean playerWon() {
         return game.getWinner() == game.getPlayer();
@@ -101,7 +101,7 @@ public class GameFacade {
 
     /**
      * Remaining player ships.
-     * @return valor numérico resultante
+     * @return resulting numeric value
      */
     public int remainingPlayerShips() {
         return TOTAL_SHIPS - game.getPlayer().getSunkShipsCount();
@@ -110,7 +110,7 @@ public class GameFacade {
 
     /**
      * Remaining machine ships.
-     * @return valor numérico resultante
+     * @return resulting numeric value
      */
     public int remainingMachineShips() {
         return TOTAL_SHIPS - game.getMachine().getSunkShipsCount();
@@ -118,8 +118,8 @@ public class GameFacade {
 
 
     /**
-     * Obtiene player.
-     * @return resultado de la operación
+     * Gets player.
+     * @return operation result
      */
     public Player getPlayer() {
         return game.getPlayer();
@@ -127,8 +127,8 @@ public class GameFacade {
 
 
     /**
-     * Obtiene machine.
-     * @return resultado de la operación
+     * Gets machine.
+     * @return operation result
      */
     public Machine getMachine() {
         return game.getMachine();
@@ -139,7 +139,7 @@ public class GameFacade {
     // ========== Save ==========
     /**
      * Save.
-     * @throws IOException si ocurre un error durante la operación
+     * @throws IOException if an error occurs during the operation
      */
     public void save() throws IOException {
         savedGame.save(game);

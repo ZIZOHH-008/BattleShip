@@ -15,7 +15,7 @@ import javafx.scene.shape.StrokeType;
 
 
 /**
- * Clase ShipShape.
+ * Class ShipShape.
  */
 public class ShipShape extends Group {
 
@@ -29,8 +29,8 @@ public class ShipShape extends Group {
 
     /**
      * Ship shape.
-     * @param ship parámetro ship
-     * @param cellSize parámetro cellSize
+     * @param ship the ship value
+     * @param cellSize the cellSize value
      */
     public ShipShape(Ship ship, double cellSize) {
         this.ship = ship;
@@ -77,8 +77,8 @@ public class ShipShape extends Group {
 
     /**
      * Draw divisions.
-     * @param shipSize parámetro shipSize
-     * @param horizontal parámetro horizontal
+     * @param shipSize the shipSize value
+     * @param horizontal the horizontal value
      */
     private void drawDivisions(int shipSize, boolean horizontal) {
         for (int i = 1; i < shipSize; i++) {

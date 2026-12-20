@@ -10,15 +10,15 @@ import java.io.IOException;
 
 
 /**
- * Clase FinalView.
+ * Class FinalView.
  */
 public class FinalView {
 
     /**
-     * Load.
-     * @param playerWon parámetro playerWon
-     * @return resultado de la operación
-     * @throws IOException si ocurre un error durante la operación
+     * Loads the view.
+     * @param playerWon the playerWon value
+     * @return operation result
+     * @throws IOException if an error occurs during the operation
      */
     public Parent load(boolean playerWon) throws IOException {
         FXMLLoader loader = new FXMLLoader(

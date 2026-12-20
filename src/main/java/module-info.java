@@ -1,5 +1,5 @@
 /**
- * Módulo principal de NavalBattle.
+ * Main module for NavalBattle.
  */
 module org.example.navalbattle {
     requires javafx.controls;

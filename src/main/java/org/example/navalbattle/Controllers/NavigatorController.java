@@ -15,14 +15,14 @@ import java.io.IOException;
 
 
 /**
- * Clase NavigatorController.
+ * Class NavigatorController.
  */
 public class NavigatorController {
 
     /**
-     * Exit to welcome.
-     * @param event parámetro event
-     * @throws IOException si ocurre un error durante la operación
+     * Returns to the welcome view.
+     * @param event the event value
+     * @throws IOException if an error occurs during the operation
      */
     public void exitToWelcome(ActionEvent event) throws IOException {
         Node source = (Node) event.getSource();
@@ -33,10 +33,10 @@ public class NavigatorController {
 
 
     /**
-     * Show game view.
-     * @param event parámetro event
-     * @param game parámetro game
-     * @throws IOException si ocurre un error durante la operación
+     * Shows the game view.
+     * @param event the event value
+     * @param game the game value
+     * @throws IOException if an error occurs during the operation
      */
     public void showGameView(ActionEvent event, Game game) throws IOException {
         Node source = (Node) event.getSource();
@@ -51,10 +51,10 @@ public class NavigatorController {
 
 
     /**
-     * Show final view.
-     * @param source parámetro source
-     * @param playerWon parámetro playerWon
-     * @throws IOException si ocurre un error durante la operación
+     * Shows the final view.
+     * @param source the source value
+     * @param playerWon the playerWon value
+     * @throws IOException if an error occurs during the operation
      */
     public void showFinalView(Node source, boolean playerWon) throws IOException {
         Parent root = new FinalView().load(playerWon);

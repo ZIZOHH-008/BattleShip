@@ -2,7 +2,7 @@ package org.example.navalbattle.Models;
 
 
 /**
- * Interfaz IAlertBox.
+ * Interface IAlertBox.
  */
 public interface IAlertBox {
     void showInformationBox(String title, String header, String message);

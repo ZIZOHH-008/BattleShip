@@ -6,7 +6,7 @@ import java.io.Serializable;
 
 
 /**
- * Clase ShipComponent.
+ * Class ShipComponent.
  */
 public class ShipComponent implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -21,9 +21,9 @@ public class ShipComponent implements Serializable {
 
     /**
      * Ship component.
-     * @param ship parámetro ship
-     * @param row parámetro row
-     * @param column parámetro column
+     * @param ship the ship value
+     * @param row the row value
+     * @param column the column value
      */
     public ShipComponent(Ship ship, int row, int column) {
         this.ship = ship;
@@ -37,24 +37,24 @@ public class ShipComponent implements Serializable {
 
     // ========== About position ==========
     /**
-     * Obtiene row.
-     * @return valor numérico resultante
+     * Gets row.
+     * @return resulting numeric value
      */
     public int getRow() {
         return row;
     }
 
     /**
-     * Obtiene column.
-     * @return valor numérico resultante
+     * Gets column.
+     * @return resulting numeric value
      */
     public int getColumn() {
         return column;
     }
 
     /**
-     * Obtiene ship.
-     * @return resultado de la operación
+     * Gets ship.
+     * @return operation result
      */
     public Ship getShip() {
         return ship;
@@ -65,15 +65,15 @@ public class ShipComponent implements Serializable {
 
     // ========== About state ==========
     /**
-     * Mark as hit.
+     * Marks the component as hit.
      */
     public void markAsHit() {
         hit = true;
     }
 
     /**
-     * Indica si hit.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether hit.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isHit() {
         return hit;

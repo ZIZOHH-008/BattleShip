@@ -5,15 +5,15 @@ import javafx.scene.control.Alert;
 
 
 /**
- * Clase AlertBox.
+ * Class AlertBox.
  */
 public class AlertBox implements IAlertBox {
     @Override
     /**
      * Show information box.
-     * @param title parámetro title
-     * @param header parámetro header
-     * @param message parámetro message
+     * @param title the title value
+     * @param header the header value
+     * @param message the message value
      */
     public void showInformationBox(String title, String header, String message) {
 
@@ -28,7 +28,7 @@ public class AlertBox implements IAlertBox {
 
     @Override
     /**
-     * Show instructions.
+     * Shows the instructions.
      */
     public void showInstructions() {
         showInformationBox(

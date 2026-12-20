@@ -9,15 +9,15 @@ import org.example.navalbattle.Views.WelcomeView;
 import java.io.IOException;
 
 /**
- * Clase NavalBattleApp.
+ * Class NavalBattleApp.
  */
 public class NavalBattleApp extends Application {
 
     @Override
     /**
-     * Start.
-     * @param stage parámetro stage
-     * @throws IOException si ocurre un error durante la operación
+     * Starts the application.
+     * @param stage the stage value
+     * @throws IOException if an error occurs during the operation
      */
     public void start(Stage stage) throws IOException {
         WelcomeView welcomeView = new WelcomeView();

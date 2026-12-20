@@ -5,7 +5,7 @@ import org.example.navalbattle.Utils.TurnQueue;
 import java.io.Serializable;
 
 /**
- * Clase Game.
+ * Class Game.
  */
 public class Game implements Serializable {
 
@@ -24,9 +24,9 @@ public class Game implements Serializable {
 
 
     /**
-     * Constructor de la clase.
-     * @param player parámetro player
-     * @param machine parámetro machine
+     * Creates a new instance.
+     * @param player the player value
+     * @param machine the machine value
      */
     public Game(Player player, Machine machine) {
 
@@ -55,12 +55,12 @@ public class Game implements Serializable {
 
     // ========== About game flow ==========
     /**
-     * Player shoot.
-     * @param row parámetro row
-     * @param column parámetro column
-     * @return resultado de la operación
-     * @throws InvalidShot si ocurre un error durante la operación
-     * @throws GameOver si ocurre un error durante la operación
+     * Processes a player shot.
+     * @param row the row value
+     * @param column the column value
+     * @return operation result
+     * @throws InvalidShot if an error occurs during the operation
+     * @throws GameOver if an error occurs during the operation
      */
     public ShotResult playerShoot(int row, int column) throws InvalidShot, GameOver {
         if (finished) {
@@ -95,10 +95,10 @@ public class Game implements Serializable {
 
 
     /**
-     * Machine shoot.
-     * @return resultado de la operación
-     * @throws InvalidShot si ocurre un error durante la operación
-     * @throws GameOver si ocurre un error durante la operación
+     * Processes a machine shot.
+     * @return operation result
+     * @throws InvalidShot if an error occurs during the operation
+     * @throws GameOver if an error occurs during the operation
      */
     public ShotResult machineShoot() throws InvalidShot, GameOver {
 
@@ -129,8 +129,8 @@ public class Game implements Serializable {
 
     /**
      * Check winner.
-     * @param target parámetro target
-     * @param shooter parámetro shooter
+     * @param target the target value
+     * @param shooter the shooter value
      */
     private void checkWinner(Player target, Player shooter) {
 
@@ -147,8 +147,8 @@ public class Game implements Serializable {
 
     // ========== About game info ==========
     /**
-     * Obtiene player.
-     * @return resultado de la operación
+     * Gets player.
+     * @return operation result
      */
     public Player getPlayer() {
         return player;
@@ -156,8 +156,8 @@ public class Game implements Serializable {
 
 
     /**
-     * Obtiene machine.
-     * @return resultado de la operación
+     * Gets machine.
+     * @return operation result
      */
     public Machine getMachine() {
         return machine;
@@ -165,8 +165,8 @@ public class Game implements Serializable {
 
 
     /**
-     * Obtiene current player.
-     * @return resultado de la operación
+     * Gets current player.
+     * @return operation result
      */
     public Player getCurrentPlayer() {
         return turnQueue.getCurrentPlayer();
@@ -174,8 +174,8 @@ public class Game implements Serializable {
 
 
     /**
-     * Indica si finished.
-     * @return {@code true} si se cumple la condición; {@code false} en caso contrario
+     * Checks whether finished.
+     * @return {@code true} if the condition is met; {@code false} otherwise
      */
     public boolean isFinished() {
         return finished;
@@ -183,8 +183,8 @@ public class Game implements Serializable {
 
 
     /**
-     * Obtiene winner.
-     * @return resultado de la operación
+     * Gets winner.
+     * @return operation result
      */
     public Player getWinner() {
         return winner;
@@ -192,9 +192,9 @@ public class Game implements Serializable {
 
 
     /**
-     * Obtiene sunk ship.
-     * @param target parámetro target
-     * @return resultado de la operación
+     * Gets sunk ship.
+     * @param target the target value
+     * @return operation result
      */
     public Ship getSunkShip(Player target) {
         for (Ship ship : target.getPositionBoard().getShips()) {
