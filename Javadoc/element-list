@@ -1,0 +1,8 @@
+module:org.example.navalbattle
+org.example.navalbattle
+org.example.navalbattle.Controllers
+org.example.navalbattle.Models
+org.example.navalbattle.Saved
+org.example.navalbattle.Threads
+org.example.navalbattle.Utils
+org.example.navalbattle.Views
